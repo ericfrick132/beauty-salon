@@ -28,6 +28,7 @@ namespace BookingPro.API.Services
         private static readonly TimeSpan DelayBetweenCalls = TimeSpan.FromMilliseconds(500);
         private static readonly TimeSpan AbandonedAfter = TimeSpan.FromHours(48);
         private static readonly TimeSpan UnreachableAfter = TimeSpan.FromDays(7);
+        private static readonly TimeSpan DueLookback = TimeSpan.FromDays(15);
 
         public PreapprovalSyncBackgroundService(
             IServiceProvider serviceProvider,
@@ -67,6 +68,14 @@ namespace BookingPro.API.Services
             }
 
             await ResolveDuplicateAuthorizedAsync(ct);
+
+            // Cobros recurrentes: el aviso de MP del cobro mensual no llega (preapproval_payments estaba vacía
+            // en prod y el único negocio con débito cayó a Gratuito el día del cobro, con el pago hecho).
+            try { await SyncDueAuthorizedAsync(ct); }
+            catch (Exception ex) when (!ct.IsCancellationRequested)
+            {
+                _logger.LogError(ex, "PreapprovalSync due authorized phase failed");
+            }
 
             // Cupones de /promo: bajar el monto de la preapproval del que se suscribe con cupón y volverlo al
             // precio normal cuando se cumplen los meses de descuento (PromoCouponService).
@@ -120,6 +129,53 @@ namespace BookingPro.API.Services
             _logger.LogWarning(
                 "PreapprovalSync tick: {Tenants} tenants with duplicate authorized preapprovals, {Cancelled} duplicates cancelled in MercadoPago",
                 tenantIds.Count, cancelled);
+        }
+
+        /// <summary>
+        /// Preapprovals authorized cuyo período pagado ya venció (o vence en la próxima hora): se consulta a MP
+        /// el cobro del mes y, si está aprobado, se extiende el período (IPreapprovalService.SyncAuthorizedPreapprovalAsync).
+        /// Solo las vencidas hace menos de <see cref="DueLookback"/>: más atrás MP ya reintentó y la canceló, o el
+        /// negocio quedó en Gratuito y no tiene sentido consultarla cada 15 minutos para siempre.
+        /// </summary>
+        private async Task SyncDueAuthorizedAsync(CancellationToken ct)
+        {
+            var now = DateTime.UtcNow;
+            var dueBefore = now.AddHours(1);
+            var lookback = now - DueLookback;
+
+            List<string> due;
+            using (var scope = _serviceProvider.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                due = await db.TenantPreapprovals
+                    .IgnoreQueryFilters()
+                    .AsNoTracking()
+                    .Where(p => p.Status == "authorized"
+                        && (p.NextPaymentDate == null || (p.NextPaymentDate <= dueBefore && p.NextPaymentDate >= lookback)))
+                    .OrderBy(p => p.NextPaymentDate)
+                    .Select(p => p.MercadoPagoPreapprovalId)
+                    .ToListAsync(ct);
+            }
+
+            if (due.Count == 0) return;
+
+            var applied = 0;
+            var failed = 0;
+            foreach (var preapprovalId in due)
+            {
+                ct.ThrowIfCancellationRequested();
+                using (var itemScope = _serviceProvider.CreateScope())
+                {
+                    var preapprovals = itemScope.ServiceProvider.GetRequiredService<IPreapprovalService>();
+                    var result = await preapprovals.SyncAuthorizedPreapprovalAsync(preapprovalId);
+                    if (result.Success) applied += result.Data; else failed++;
+                }
+                await Task.Delay(DelayBetweenCalls, ct);
+            }
+
+            _logger.LogInformation(
+                "PreapprovalSync tick: {Due} authorized preapprovals due, {Applied} charges applied, {Failed} failed",
+                due.Count, applied, failed);
         }
 
         private async Task SyncPendingAsync(CancellationToken ct)

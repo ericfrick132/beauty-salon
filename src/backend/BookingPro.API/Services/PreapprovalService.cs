@@ -62,6 +62,14 @@ namespace BookingPro.API.Services
         Task<ServiceResult<bool>> ProcessAuthorizedPaymentWebhookAsync(string authorizedPaymentId);
 
         /// <summary>
+        /// Red de seguridad del cobro recurrente (el aviso de MP del cobro nunca llegó a registrarse): consulta
+        /// a MP la preapproval autorizada y sus cobros (/authorized_payments/search) y aplica cada cobro con
+        /// pago igual que el webhook, que extiende el período pagado. Si MP ya no la cobra guarda ese estado.
+        /// Devuelve cuántos cobros se aplicaron sin error.
+        /// </summary>
+        Task<ServiceResult<int>> SyncAuthorizedPreapprovalAsync(string preapprovalId);
+
+        /// <summary>
         /// Obtiene el Preapproval activo de un tenant.
         /// </summary>
         Task<TenantPreapproval?> GetActivePreapprovalForTenantAsync(Guid tenantId);
@@ -486,6 +494,107 @@ namespace BookingPro.API.Services
                 && DateTime.TryParse(value.GetString(), out var parsed)
                 ? parsed.ToUniversalTime()
                 : null;
+        }
+
+        /// <summary>Ids y montos de MP: a veces número, a veces string. Null si no es ninguno.</summary>
+        private static string? JsonScalarToString(JsonElement value) => value.ValueKind switch
+        {
+            JsonValueKind.Number => value.GetRawText(),
+            JsonValueKind.String => value.GetString(),
+            _ => null
+        };
+
+        public async Task<ServiceResult<int>> SyncAuthorizedPreapprovalAsync(string preapprovalId)
+        {
+            try
+            {
+                var preapproval = await _context.TenantPreapprovals
+                    .IgnoreQueryFilters()
+                    .FirstOrDefaultAsync(p => p.MercadoPagoPreapprovalId == preapprovalId);
+                if (preapproval == null)
+                {
+                    return ServiceResult<int>.Fail("Preapproval not found");
+                }
+
+                // 1. Si MP ya no la cobra (cancelada, pausada) se guarda: deja de contar como débito vivo.
+                var info = await GetPreapprovalAsync(preapprovalId);
+                if (!info.Success || info.Data == null)
+                {
+                    return ServiceResult<int>.Fail(info.Message ?? "Could not get preapproval info");
+                }
+                if (!IsAuthorized(info.Data.Status))
+                {
+                    await ApplyNotChargingStatusAsync(preapproval, info.Data.Status);
+                    return ServiceResult<int>.Ok(0);
+                }
+
+                // 2. Los cobros (facturas) de la preapproval: cada uno con pago se aplica como el webhook.
+                var platformAccessToken = await GetPlatformAccessTokenAsync();
+                if (string.IsNullOrWhiteSpace(platformAccessToken))
+                {
+                    return ServiceResult<int>.Fail("Platform not configured");
+                }
+
+                var client = _httpClientFactory.CreateClient();
+                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Add("Authorization", $"Bearer {platformAccessToken}");
+
+                var authorizedPaymentIds = new List<string>();
+                var offset = 0;
+                for (var page = 0; page < 10; page++)
+                {
+                    var url = $"{MP_API_BASE}/authorized_payments/search?preapproval_id={Uri.EscapeDataString(preapprovalId)}"
+                        + (offset > 0 ? $"&offset={offset}" : "");
+                    var response = await client.GetAsync(url);
+                    var body = await response.Content.ReadAsStringAsync();
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        _logger.LogWarning("Could not search authorized payments of preapproval {PreapprovalId}: {Status} {Body}",
+                            preapprovalId, (int)response.StatusCode, body);
+                        if (page == 0) return ServiceResult<int>.Fail("MercadoPago error searching authorized payments");
+                        break;
+                    }
+
+                    var json = JsonSerializer.Deserialize<JsonElement>(body);
+                    if (!json.TryGetProperty("results", out var results) || results.ValueKind != JsonValueKind.Array)
+                        break;
+
+                    var count = 0;
+                    foreach (var item in results.EnumerateArray())
+                    {
+                        count++;
+                        var hasPayment = item.TryGetProperty("payment", out var pay)
+                            && pay.ValueKind == JsonValueKind.Object
+                            && pay.TryGetProperty("id", out var payId)
+                            && !string.IsNullOrEmpty(JsonScalarToString(payId));
+                        if (hasPayment && item.TryGetProperty("id", out var idNode) && JsonScalarToString(idNode) is { Length: > 0 } id)
+                            authorizedPaymentIds.Add(id);
+                    }
+
+                    var total = json.TryGetProperty("paging", out var paging) && paging.TryGetProperty("total", out var t)
+                        && t.ValueKind == JsonValueKind.Number ? t.GetInt32() : 0;
+                    offset += count;
+                    if (count == 0 || offset >= total) break;
+                }
+
+                var applied = 0;
+                foreach (var id in authorizedPaymentIds)
+                {
+                    var result = await ProcessAuthorizedPaymentWebhookAsync(id);
+                    if (result.Success) applied++;
+                    else _logger.LogWarning("Could not apply authorized payment {Id} of preapproval {PreapprovalId}: {Error}",
+                        id, preapprovalId, result.Message);
+                }
+
+                _logger.LogInformation("Synced authorized preapproval {PreapprovalId} of tenant {TenantId}: {Count} charges with payment, paid until {PaidUntil}",
+                    preapprovalId, preapproval.TenantId, authorizedPaymentIds.Count, preapproval.NextPaymentDate);
+                return ServiceResult<int>.Ok(applied);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error syncing authorized preapproval {PreapprovalId}", preapprovalId);
+                return ServiceResult<int>.Fail($"Error: {ex.Message}");
+            }
         }
 
         public async Task<ServiceResult<bool>> CancelPreapprovalAsync(string preapprovalId)
@@ -962,69 +1071,96 @@ namespace BookingPro.API.Services
                     }
                 }
 
-                // Extraer datos del pago
-                var paymentId = paymentData.TryGetProperty("payment", out var paymentNode)
-                    && paymentNode.TryGetProperty("id", out var paymentIdNode)
-                    ? paymentIdNode.GetInt64().ToString()
-                    : authorizedPaymentId;
+                // Extraer datos del pago. Un cobro programado (scheduled) todavía no tiene pago: MP manda
+                // "payment": null y TryGetProperty sobre null tira, así que se mira el tipo antes.
+                var paymentNode = paymentData.TryGetProperty("payment", out var pn) && pn.ValueKind == JsonValueKind.Object
+                    ? pn
+                    : (JsonElement?)null;
+                var paymentId = paymentNode?.TryGetProperty("id", out var paymentIdNode) == true
+                    ? JsonScalarToString(paymentIdNode)
+                    : null;
 
-                var status = paymentData.TryGetProperty("payment", out var pn)
-                    && pn.TryGetProperty("status", out var sn)
+                if (string.IsNullOrEmpty(paymentId))
+                {
+                    _logger.LogInformation("Authorized payment {Id} of preapproval {PreapprovalId} has no payment yet; nothing to record",
+                        authorizedPaymentId, preapprovalId);
+                    return ServiceResult<bool>.Ok(true);
+                }
+
+                var status = paymentNode!.Value.TryGetProperty("status", out var sn) && sn.ValueKind == JsonValueKind.String
                     ? sn.GetString() ?? "unknown"
                     : "unknown";
 
-                var statusDetail = paymentData.TryGetProperty("payment", out var pn2)
-                    && pn2.TryGetProperty("status_detail", out var sd)
+                var statusDetail = paymentNode.Value.TryGetProperty("status_detail", out var sd) && sd.ValueKind == JsonValueKind.String
                     ? sd.GetString()
                     : null;
 
+                // MP lo manda como número o como string ("24.50") según el endpoint.
                 var amount = paymentData.TryGetProperty("transaction_amount", out var ta)
-                    ? ta.GetDecimal()
+                    && decimal.TryParse(JsonScalarToString(ta), System.Globalization.NumberStyles.Number,
+                        System.Globalization.CultureInfo.InvariantCulture, out var parsedAmount)
+                    ? parsedAmount
                     : preapproval.TransactionAmount;
+
+                // Fecha real del cobro (el sync puede levantar cobros de días atrás): de ahí sale el próximo
+                // vencimiento, no de cuándo llegó el aviso.
+                var now = DateTime.UtcNow;
+                var chargedAt = ParseMercadoPagoDate(paymentData, "debit_date")
+                    ?? ParseMercadoPagoDate(paymentData, "date_created")
+                    ?? now;
+                if (chargedAt > now) chargedAt = now;
 
                 // Verificar si ya existe este pago (IgnoreQueryFilters para webhooks)
                 var existingPayment = await _context.PreapprovalPayments
                     .IgnoreQueryFilters()
                     .FirstOrDefaultAsync(p => p.MercadoPagoPaymentId == paymentId);
 
+                var wasApproved = existingPayment?.Status == "approved";
+                PreapprovalPayment payment;
                 if (existingPayment != null)
                 {
-                    // Actualizar estado si cambió
-                    if (existingPayment.Status != status)
+                    if (existingPayment.Status == status)
                     {
-                        existingPayment.Status = status;
-                        existingPayment.StatusDetail = statusDetail;
-                        await _context.SaveChangesAsync();
+                        return ServiceResult<bool>.Ok(true);
                     }
-                    return ServiceResult<bool>.Ok(true);
+                    // Un pago in_process que después se aprueba tiene que extender igual que uno nuevo.
+                    existingPayment.Status = status;
+                    existingPayment.StatusDetail = statusDetail;
+                    payment = existingPayment;
+                }
+                else
+                {
+                    payment = new PreapprovalPayment
+                    {
+                        TenantId = preapproval.TenantId,
+                        TenantPreapprovalId = preapproval.Id,
+                        MercadoPagoPaymentId = paymentId,
+                        MercadoPagoPreapprovalId = preapprovalId,
+                        Amount = amount,
+                        CurrencyId = preapproval.CurrencyId,
+                        Status = status,
+                        StatusDetail = statusDetail,
+                        PaymentDate = chargedAt,
+                        ExternalReference = preapproval.ExternalReference,
+                        PeriodStart = chargedAt,
+                        PeriodEnd = chargedAt.AddMonths(1),
+                        RawResponse = responseBody
+                    };
+                    _context.PreapprovalPayments.Add(payment);
                 }
 
-                // Crear registro de pago
-                var payment = new PreapprovalPayment
-                {
-                    TenantId = preapproval.TenantId,
-                    TenantPreapprovalId = preapproval.Id,
-                    MercadoPagoPaymentId = paymentId,
-                    MercadoPagoPreapprovalId = preapprovalId,
-                    Amount = amount,
-                    CurrencyId = preapproval.CurrencyId,
-                    Status = status,
-                    StatusDetail = statusDetail,
-                    PaymentDate = DateTime.UtcNow,
-                    ExternalReference = preapproval.ExternalReference,
-                    PeriodStart = preapproval.LastPaymentDate ?? preapproval.AuthorizedAt ?? DateTime.UtcNow,
-                    PeriodEnd = DateTime.UtcNow.AddMonths(1),
-                    RawResponse = responseBody
-                };
-
-                _context.PreapprovalPayments.Add(payment);
-
                 // Actualizar preapproval según resultado
-                if (status == "approved")
+                if (status == "approved" && !wasApproved)
                 {
-                    preapproval.LastPaymentDate = DateTime.UtcNow;
-                    preapproval.NextPaymentDate = DateTime.UtcNow.AddMonths(1);
+                    payment.PaymentDate = chargedAt;
+                    if (preapproval.LastPaymentDate == null || chargedAt > preapproval.LastPaymentDate)
+                        preapproval.LastPaymentDate = chargedAt;
+                    // Nunca para atrás: los cobros pueden llegar desordenados (webhook + sync).
+                    var paidUntil = chargedAt.AddMonths(1);
+                    if (preapproval.NextPaymentDate == null || paidUntil > preapproval.NextPaymentDate)
+                        preapproval.NextPaymentDate = paidUntil;
                     preapproval.ConsecutiveFailedPayments = 0;
+                    preapproval.LastFailureReason = null;
                     preapproval.TotalPaymentsProcessed++;
                     preapproval.TotalAmountPaid += amount;
 
@@ -1032,10 +1168,10 @@ namespace BookingPro.API.Services
                     await ExtendTenantSubscriptionAsync(preapproval);
 
                     _logger.LogInformation(
-                        "Payment {PaymentId} approved for preapproval {PreapprovalId}, tenant {TenantId}",
-                        paymentId, preapprovalId, preapproval.TenantId);
+                        "Payment {PaymentId} approved for preapproval {PreapprovalId}, tenant {TenantId}, paid until {PaidUntil}",
+                        paymentId, preapprovalId, preapproval.TenantId, preapproval.NextPaymentDate);
                 }
-                else if (status == "rejected")
+                else if (status == "rejected" && existingPayment == null)
                 {
                     preapproval.ConsecutiveFailedPayments++;
                     preapproval.LastFailureReason = statusDetail;

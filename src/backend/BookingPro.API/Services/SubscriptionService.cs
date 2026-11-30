@@ -22,6 +22,9 @@ namespace BookingPro.API.Services
 {
     public class SubscriptionService : ISubscriptionService
     {
+        /// <summary>Días que un débito automático autorizado sigue dando el plan después del NextPaymentDate.</summary>
+        private static readonly TimeSpan RecurringChargeGrace = TimeSpan.FromDays(3);
+
         private readonly ApplicationDbContext _context;
         private readonly IConfiguration _configuration;
         private readonly ILogger<SubscriptionService> _logger;
@@ -532,6 +535,16 @@ namespace BookingPro.API.Services
                         // Solo está activa si el status es "active" Y la fecha no expiró
                         isActive = subscription.Status == "active" && expirationDate.Value > DateTime.UtcNow;
                         daysRemaining = Math.Max(0, (int)(expirationDate.Value - DateTime.UtcNow).TotalDays);
+
+                        // Débito automático vivo: MP cobra en el NextPaymentDate y el cobro se registra después
+                        // (webhook o PreapprovalSyncBackgroundService). Sin gracia el negocio caía a Gratuito justo
+                        // al vencer, con la tarjeta cobrando. Si el cobro falla, MP reintenta; pasada la gracia queda
+                        // en Gratuito y si MP la cancela el sync la marca cancelled (y deja de tener tarjeta).
+                        if (!isActive && hasCard && subscription.Status == "active"
+                            && expirationDate.Value.Add(RecurringChargeGrace) > DateTime.UtcNow)
+                        {
+                            isActive = true;
+                        }
                     }
                     else
                     {
