@@ -24,6 +24,10 @@ export interface Leccion {
   para?: 'cliente';
   video?: { duracion: string };
   pdf?: boolean;
+  /** Link en contexto a la landing comercial de la misma intención (va después del paso a paso). */
+  relacionada?: { antes: string; texto: string; href: string; despues?: string };
+  /** Último cambio de la lección (AAAA-MM-DD), para el lastmod del sitemap. */
+  actualizado?: string;
 }
 
 export interface Modulo {
@@ -430,6 +434,13 @@ export const MODULOS: Modulo[] = [
           'Escaneá el código QR de la pantalla. Si se venció, tocá "Actualizar QR".',
           'Cuando aparece "Conectado", tocá "Enviar mensaje de prueba".',
         ],
+        relacionada: {
+          antes: 'Con el WhatsApp conectado ya podés prender el ',
+          texto: 'recordatorio de turnos por WhatsApp',
+          href: '/reservas-online',
+          despues: ' y el bot de confirmación, incluidos desde el plan Plus.',
+        },
+        actualizado: '2026-11-30',
       },
       {
         // pages/MessagingSettings.tsx:62-133
@@ -445,6 +456,13 @@ export const MODULOS: Modulo[] = [
           'Si querés, cambiá la "Plantilla de mensaje" (usá {customer_name}, {service_name}, {date} y {time}).',
           'Tocá "Guardar".',
         ],
+        relacionada: {
+          antes: '¿Todavía no usás TurnosPro? Mirá cómo funciona el ',
+          texto: 'recordatorio de turnos por WhatsApp',
+          href: '/reservas-online',
+          despues: ', cuántos mensajes trae cada plan y cómo se suma a las reservas online y las señas.',
+        },
+        actualizado: '2026-11-30',
       },
       {
         // pages/ConfirmationBot.tsx:272-535
@@ -460,6 +478,13 @@ export const MODULOS: Modulo[] = [
           'Si querés, cambiá el "Mensaje de confirmación" y mirá cómo queda en "Vista previa".',
           'Tocá "Guardar". Abajo vas a ver los "Enviados", "Confirmados", "Cancelados" y "Sin respuesta".',
         ],
+        relacionada: {
+          antes: 'El bot trabaja junto con el ',
+          texto: 'recordatorio de turnos por WhatsApp',
+          href: '/reservas-online',
+          despues: ': ahí está cómo funcionan los dos y qué trae cada plan.',
+        },
+        actualizado: '2026-11-30',
       },
       {
         // pages/WhatsAppBot.tsx:179-246 + components/whatsapp/WhatsAppConnectionCard.tsx:104-146

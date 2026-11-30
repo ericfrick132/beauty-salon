@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const ayudaDate = new Date('2026-10-28');
   const ayuda: MetadataRoute.Sitemap = [
     { url: `${base}/ayuda`, lastModified: ayudaDate, changeFrequency: 'monthly', priority: 0.6 },
-    ...LECCIONES.map((l) => ({ url: `${base}/ayuda/${l.slug}`, lastModified: ayudaDate, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    ...LECCIONES.map((l) => ({ url: `${base}/ayuda/${l.slug}`, lastModified: l.actualizado ? new Date(l.actualizado) : ayudaDate, changeFrequency: 'monthly' as const, priority: 0.5 })),
   ];
 
   return [...home, ...countryPages, ...verticalPages, ...ayuda, ...legal];

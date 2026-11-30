@@ -131,6 +131,14 @@ export default function LessonView({ slug }: { slug: string }) {
           </Box>
         </Box>
 
+        {l.relacionada && (
+          <Typography sx={{ mt: 4, fontFamily: sans, fontSize: '1rem', color: home.inkSoft, lineHeight: 1.6 }}>
+            {l.relacionada.antes}
+            <Box component={Link} href={l.relacionada.href} sx={{ color: home.forest, fontWeight: 600 }}>{l.relacionada.texto}</Box>
+            {l.relacionada.despues ?? '.'}
+          </Typography>
+        )}
+
         {l.pdf && (
           <Box component="section" sx={{ mt: 5, p: 3, borderRadius: home.radius, bgcolor: home.cardAlt, border: `1px solid ${home.line}` }}>
             <Typography component="h2" sx={{ ...titleSx, fontSize: '1.35rem' }}>Para tener al lado</Typography>

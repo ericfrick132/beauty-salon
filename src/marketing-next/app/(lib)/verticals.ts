@@ -832,7 +832,8 @@ export const verticals: VerticalContent[] = [
       {
         h2: 'Recordatorio de turnos por WhatsApp desde tu número',
         paragraphs: [
-          'Tus clientes no leen el mail: leen WhatsApp. TurnosPro manda el recordatorio de cada turno por WhatsApp desde el número de tu negocio, no desde uno genérico, y viene incluido desde el plan Plus. Con el agente de IA de confirmación, además, el sistema le escribe al cliente antes del turno, entiende la respuesta y actúa solo: confirma la asistencia o cancela y te libera el horario para que otra persona lo tome.',
+          'Tus clientes no leen el mail: leen WhatsApp. TurnosPro manda el recordatorio de turnos por WhatsApp desde el número de tu negocio, que conectás con un QR, no desde uno genérico. Elegís con cuántos minutos de anticipación sale y qué dice: la plantilla completa sola el nombre del cliente, el servicio, la fecha y la hora. Le llega a cada turno confirmado que tenga un teléfono cargado, lo haya reservado el cliente por la web o lo hayas cargado vos en la agenda.',
+          'Con el bot de confirmación, antes del turno el sistema le pregunta al cliente si viene: responde 1 para confirmar o 2 para cancelar, y también entiende respuestas como "dale" o "no puedo". Si cancela, el horario se libera solo y otra persona lo puede tomar. Los recordatorios y el bot vienen incluidos desde el plan Plus y salen del cupo de mensajes de WhatsApp de tu plan: 30 por mes en Plus, 100 en Advance y 250 en Pro. Si necesitás más, comprás packs.',
           'Los negocios que combinan señas y recordatorios con TurnosPro reportan hasta un 80% menos de ausencias. Es la diferencia entre agendar turnos y cobrarlos.',
         ],
       },
@@ -848,7 +849,7 @@ export const verticals: VerticalContent[] = [
           'Creás tu cuenta y entrás directo al plan Gratuito, sin tarjeta.',
           'Cargás servicios, precios, profesionales y horarios.',
           'Compartís tu link de reservas en redes y en tu perfil de Google.',
-          'Activás las señas con tu cuenta de MercadoPago y el agente de IA de confirmación.',
+          'Activás las señas con tu cuenta de MercadoPago y, desde Plus, los recordatorios y el bot de confirmación por WhatsApp.',
         ],
         after: [
           'Todo el proceso lleva 15 minutos. Si venís de un cuaderno, una planilla o de otro sistema, importás tus clientes y seguís.',
@@ -862,11 +863,15 @@ export const verticals: VerticalContent[] = [
       },
       {
         q: '¿Los recordatorios por WhatsApp están incluidos?',
-        a: 'Sí, desde el plan Plus. Los recordatorios automáticos salen desde tu propio número. El agente de IA que pide confirmación y entiende la respuesta se activa como complemento.',
+        a: 'Sí, desde el plan Plus, junto con el bot de confirmación y sin pagar nada aparte. Los mensajes salen desde tu propio número y del cupo de tu plan: 30 por mes en Plus, 100 en Advance y 250 en Pro; si necesitás más, comprás packs. El plan Gratuito no incluye WhatsApp.',
       },
       {
         q: '¿Cómo funciona el recordatorio de turnos por WhatsApp?',
-        a: 'Conectás el WhatsApp de tu negocio, activás los recordatorios y elegís con cuánta anticipación salen. Desde ahí, cada turno confirmado, reservado por la web o cargado por vos en la agenda, recibe su recordatorio automático por WhatsApp desde tu número y con el texto que vos definas. No tenés que mandar nada a mano. Si activás el agente de IA de confirmación, el cliente puede responder ese mensaje para confirmar o cancelar, y el horario cancelado vuelve a quedar libre en la agenda.',
+        a: 'Conectás el WhatsApp de tu negocio con un QR, prendés los recordatorios y elegís con cuántos minutos de anticipación salen. Desde ahí, cada turno confirmado recibe su recordatorio automático por WhatsApp desde tu número y con el texto que vos definas, lo haya reservado el cliente por la web o lo hayas cargado vos en la agenda. No tenés que mandar nada a mano. Si además prendés el bot de confirmación, el cliente responde 1 para confirmar o 2 para cancelar, y el horario cancelado vuelve a quedar libre en la agenda.',
+      },
+      {
+        q: '¿Con cuánta anticipación sale el recordatorio de turnos?',
+        a: 'La elegís vos, en minutos antes del turno: viene en 60, o sea una hora antes, y la podés cambiar cuando quieras (por ejemplo, 1.440 minutos para que salga el día anterior). La pregunta del bot de confirmación se configura aparte, en minutos u horas antes, así que podés pedir la confirmación el día anterior y mandar el recordatorio una hora antes.',
       },
       {
         q: '¿TurnosPro cobra comisión por las reservas o por las señas?',
@@ -886,7 +891,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-04',
-    dateModified: '2026-11-16',
+    dateModified: '2026-11-30',
   },
   {
     // Landing de funcionalidad (señas). Cada afirmación sale del backend:
