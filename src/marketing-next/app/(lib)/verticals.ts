@@ -77,14 +77,14 @@ export const verticals: VerticalContent[] = [
         ],
       },
       {
-        h2: 'Recordatorios y confirmación por WhatsApp, con agente de IA',
+        h2: 'Recordatorios y confirmación de turnos por WhatsApp',
         paragraphs: [
           'Tus clientas viven en WhatsApp, así que los recordatorios también. TurnosPro envía recordatorios y confirmaciones automáticas antes de cada turno, con la anticipación que vos elijas.',
-          'Si querés ir un paso más allá, podés sumar el agente de IA como add-on. Le escribe a cada clienta desde el número de WhatsApp de tu peluquería, entiende lo que responde y actúa solo: confirma el turno en tu agenda o lo cancela y libera el horario. Vos no tocás el teléfono, y tu mensaje sale con tu nombre y tu tono.',
+          'Con el bot de confirmación, antes del turno el sistema le pregunta a cada clienta si viene, desde el número de WhatsApp de tu peluquería: responde 1 para confirmar o 2 para cancelar, y también entiende respuestas como "dale" o "no puedo". Si cancela, el horario se libera solo para otra reserva. Los recordatorios y el bot vienen incluidos desde el plan Plus, con 30 mensajes por mes en Plus, 100 en Advance y 250 en Pro.',
         ],
         bullets: [
           'Recordatorio automático antes del turno.',
-          'Confirmación con un simple "1" o "2" que la IA interpreta.',
+          'Confirmación con un simple "1" o "2" que el bot interpreta.',
           'Si la clienta cancela, el hueco queda libre para otra reserva.',
           'Todo sale de tu propio número de WhatsApp, no de un número genérico.',
         ],
@@ -130,7 +130,7 @@ export const verticals: VerticalContent[] = [
           'Cargás tus estilistas, horarios y el catálogo de servicios con precios.',
           'Activás señas con tu cuenta de MercadoPago y los recordatorios por WhatsApp.',
           'Compartís el link de tu web de turnos en Instagram y WhatsApp.',
-          'Sumás el agente de IA cuando quieras dejar de confirmar turnos a mano.',
+          'Desde Plus, prendés el bot de confirmación y dejás de confirmar turnos a mano.',
         ],
         after: [
           'Tenés soporte prioritario en la puesta en marcha y después. Arrancás en el plan Gratuito, sin tarjeta y para siempre, y te pasás de plan cuando lo necesitás.',
@@ -152,7 +152,7 @@ export const verticals: VerticalContent[] = [
       },
       {
         q: '¿Los recordatorios salen de mi propio número de WhatsApp?',
-        a: 'Sí. Los recordatorios, las confirmaciones y el agente de IA (add-on) funcionan desde el número de WhatsApp de tu peluquería, con tu nombre y tu tono.',
+        a: 'Sí. Los recordatorios y el bot de confirmación salen desde el número de WhatsApp de tu peluquería, que conectás con un QR, con tu nombre y tu tono. Vienen incluidos desde el plan Plus; el plan Gratuito no incluye WhatsApp.',
       },
       {
         q: '¿Mis clientas necesitan descargar una app para reservar?',
@@ -168,7 +168,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-11-05',
+    dateModified: '2026-12-01',
   },
   {
     ...verticalLinks[1],
@@ -217,10 +217,10 @@ export const verticals: VerticalContent[] = [
         ],
       },
       {
-        h2: 'Recordatorios por WhatsApp y agente de IA que confirma solo',
+        h2: 'Recordatorios por WhatsApp y un bot que confirma solo',
         paragraphs: [
           'Con tantos turnos por día, confirmar uno por uno es imposible. TurnosPro manda recordatorios y confirmaciones por WhatsApp de forma automática, con la anticipación que elijas.',
-          'Y si querés que nadie de tu equipo toque el teléfono, sumás el agente de IA como add-on: le escribe a cada cliente desde el número de WhatsApp de la barbería, entiende si responde "1" o "sí, voy" o "no llego", y confirma o cancela en tu agenda. Si cancela, el horario vuelve a estar disponible para otro corte.',
+          'Y para que nadie de tu equipo toque el teléfono, prendés el bot de confirmación: le pregunta a cada cliente desde el número de WhatsApp de la barbería si viene, responde 1 para confirmar o 2 para cancelar (también entiende "dale" o "no puedo") y el turno queda confirmado o cancelado en tu agenda. Si cancela, el horario vuelve a estar disponible para otro corte. Viene incluido desde el plan Plus, junto con los recordatorios.',
         ],
       },
       {
@@ -237,7 +237,7 @@ export const verticals: VerticalContent[] = [
           'Cargás barberos, horarios y servicios con precios y duración.',
           'Conectás tu cuenta de MercadoPago para señas o cobros completos.',
           'Ponés el link de tu sitio en Instagram, WhatsApp y Google.',
-          'Activás recordatorios y, si querés, el agente de IA.',
+          'Desde Plus, activás los recordatorios y el bot de confirmación por WhatsApp.',
         ],
         after: [
           'Todo el proceso lleva unos 15 minutos y tenés soporte prioritario durante la puesta en marcha. Además, con la app para iPhone gestionás la agenda desde donde estés.',
@@ -267,7 +267,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-11-16',
+    dateModified: '2026-12-01',
   },
   {
     ...verticalLinks[2],
@@ -307,7 +307,7 @@ export const verticals: VerticalContent[] = [
         h2: 'Recordatorios y confirmación automática por WhatsApp',
         paragraphs: [
           'Aunque haya seña, el recordatorio sigue siendo clave: la clienta reservó hace tres semanas y ya no se acuerda del horario. TurnosPro envía recordatorios y confirmaciones por WhatsApp de forma automática, con la anticipación que vos elijas.',
-          'Si además querés que la confirmación sea inteligente, activás el agente de IA como add-on. Le escribe a cada clienta desde el número de WhatsApp de tu centro, entiende la respuesta y actúa solo: confirma el turno o lo cancela y libera el horario para otra persona. Sale con tu marca y tu tono, y vos no intervenís.',
+          'Con el bot de confirmación, además, el sistema le pregunta a cada clienta si viene, desde el número de WhatsApp de tu centro: responde 1 para confirmar o 2 para cancelar, y también entiende respuestas como "dale" o "no puedo". Si cancela, el horario se libera para otra persona. Los recordatorios y el bot vienen incluidos desde el plan Plus, y vos no intervenís.',
         ],
       },
       {
@@ -330,7 +330,7 @@ export const verticals: VerticalContent[] = [
           'Creás tu cuenta con tu email y entrás directo al plan Gratuito, sin tarjeta.',
           'Cargás profesionales, horarios y el catálogo de tratamientos con duración y precio.',
           'Definís qué tratamientos exigen seña y conectás tu cuenta de MercadoPago.',
-          'Activás recordatorios por WhatsApp y, si querés, el agente de IA.',
+          'Desde Plus, activás los recordatorios y el bot de confirmación por WhatsApp.',
           'Compartís el link de tu sitio de reservas y empezás a recibir turnos.',
         ],
         after: [
@@ -348,8 +348,8 @@ export const verticals: VerticalContent[] = [
         a: 'Sí. Cada servicio del catálogo tiene su duración y la agenda arma los huecos con ese tiempo, por profesional. Tus clientas solo ven horarios donde el tratamiento entra completo.',
       },
       {
-        q: '¿Los recordatorios y el agente de IA salen de mi número?',
-        a: 'Sí. Recordatorios, confirmaciones y el agente de IA (add-on) funcionan desde el número de WhatsApp de tu centro, con tu nombre y tu tono.',
+        q: '¿Los recordatorios y la confirmación salen de mi número?',
+        a: 'Sí. Los recordatorios y el bot de confirmación salen desde el número de WhatsApp de tu centro, que conectás con un QR, con tu nombre y tu tono. Vienen incluidos desde el plan Plus; el plan Gratuito no incluye WhatsApp.',
       },
       {
         q: '¿Sirve para tratamientos en varias sesiones?',
@@ -361,7 +361,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-11-11',
+    dateModified: '2026-12-01',
   },
   {
     ...verticalLinks[3],
@@ -392,7 +392,7 @@ export const verticals: VerticalContent[] = [
         h2: 'Confirmación automática por WhatsApp, sin perseguir a nadie',
         paragraphs: [
           'Confirmar turnos a mano la noche anterior es una de las tareas que más tiempo le roban a un profesional de la salud. TurnosPro manda recordatorios y confirmaciones por WhatsApp de forma automática, con la anticipación que vos elijas: el día anterior, unas horas antes o ambos.',
-          'Con el agente de IA como add-on, la confirmación es completa: le escribe a cada paciente desde el número de WhatsApp de tu consultorio, entiende la respuesta y actúa solo. Si confirma, queda marcado en tu agenda; si cancela, el horario se libera y podés ofrecérselo a alguien de la lista de espera. Todo con tu nombre y tu tono, sin que intervengas.',
+          'Con el bot de confirmación, el sistema le pregunta a cada paciente si viene, desde el número de WhatsApp de tu consultorio: responde 1 para confirmar o 2 para cancelar, y también entiende respuestas como "dale" o "no puedo". Si confirma, queda marcado en tu agenda; si cancela, el horario se libera y otro paciente lo puede reservar. Los recordatorios y el bot vienen incluidos desde el plan Plus, con tu nombre y tu tono, sin que intervengas.',
         ],
       },
       {
@@ -428,7 +428,7 @@ export const verticals: VerticalContent[] = [
           'Creás tu cuenta con tu email y entrás directo al plan Gratuito, sin tarjeta.',
           'Cargás profesionales, horarios y prestaciones con su duración.',
           'Definís turnos recurrentes para los pacientes que ya tenés.',
-          'Activás recordatorios y confirmación por WhatsApp, y el agente de IA si querés.',
+          'Desde Plus, activás los recordatorios y el bot de confirmación por WhatsApp.',
           'Compartís el link de tu sitio y empezás a recibir reservas.',
         ],
         after: [
@@ -443,7 +443,7 @@ export const verticals: VerticalContent[] = [
       },
       {
         q: '¿La confirmación por WhatsApp es automática?',
-        a: 'Sí. TurnosPro envía recordatorios y confirmaciones automáticas antes de cada turno. Con el agente de IA (add-on), además interpreta la respuesta del paciente y confirma o libera el horario en tu agenda sin que intervengas.',
+        a: 'Sí, desde el plan Plus. TurnosPro envía el recordatorio antes de cada turno y el bot de confirmación le pregunta al paciente si viene: responde 1 o 2 y el turno queda confirmado o liberado en tu agenda, sin que intervengas.',
       },
       {
         q: '¿TurnosPro reemplaza la historia clínica?',
@@ -459,7 +459,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-11-16',
+    dateModified: '2026-12-01',
   },
   {
     // Rubro uñas/manicura (keyword-map A, 03/11). Hechos: límites y precios de /api/subscription-plans y
