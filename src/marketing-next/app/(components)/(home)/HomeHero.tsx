@@ -8,7 +8,8 @@ import { Accent, PrimaryButton, SecondaryButton, Wrap, home, sans, titleSx } fro
 
 /** Video cinemático de fondo (Higgsfield, 7 s en loop, sin audio) y su póster. Versionados: nginx los cachea 1 año. */
 const HERO_VIDEO = '/media/hero-salon-v1.mp4';
-const HERO_POSTER = '/media/hero-salon-v1.jpg';
+// Póster en WebP (26 KB contra 44 del jpg) y precargado desde app/page.tsx: es el elemento LCP de la home en mobile.
+const HERO_POSTER = '/media/hero-salon-v1.webp';
 
 export default function HomeHero() {
   const { open } = useSignupModal();

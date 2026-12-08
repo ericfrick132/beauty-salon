@@ -20,7 +20,7 @@ export default function StoreBadges({ height = 44, justify = 'flex-start' }: { h
         data-store-badge="app-store"
         style={{ display: 'inline-block', lineHeight: 0 }}
       >
-        <img src="/landing/assets/img/app-store-badge.svg" alt="Consíguelo en el App Store" height={height} style={{ height, width: 'auto', display: 'block' }} />
+        <img src="/landing/assets/img/app-store-badge.svg" alt="Consíguelo en el App Store" loading="lazy" decoding="async" height={height} style={{ height, width: 'auto', display: 'block' }} />
       </a>
       {PLAY_STORE_URL && (
         <a
@@ -31,7 +31,7 @@ export default function StoreBadges({ height = 44, justify = 'flex-start' }: { h
           data-store-badge="google-play"
           style={{ display: 'inline-block', lineHeight: 0, margin: `${playMargin}px ${Math.round(playMargin / 2)}px` }}
         >
-          <img src="/landing/assets/img/google-play-badge.png" alt="Disponible en Google Play" height={playHeight} style={{ height: playHeight, width: 'auto', display: 'block' }} />
+          <img src="/landing/assets/img/google-play-badge.png" alt="Disponible en Google Play" loading="lazy" decoding="async" height={playHeight} style={{ height: playHeight, width: 'auto', display: 'block' }} />
         </a>
       )}
     </div>

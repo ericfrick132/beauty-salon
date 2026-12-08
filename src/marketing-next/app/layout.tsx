@@ -93,7 +93,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </ThemeProvider>
         </ThemeRegistry>
         {/* Analítica (Clarity, GA4, pixel de Meta) con lazyOnload: carga después del evento load y no compite con el
-            primer pintado (Lighthouse mobile contaba los 166 KB de gtag dentro del LCP). */}
+            primer pintado (Lighthouse mobile contaba los 166 KB de gtag dentro del LCP). Clarity y el pixel, además, piden su
+            script recién con la primera interacción (scroll, toque, tecla o mouse): los eventos quedan en cola y se mandan
+            ahí. Eran ~300-500 ms de bloqueo en mobile. Una visita que se va sin tocar nada no llega a Meta ni a Clarity. */}
         {/* Microsoft Clarity: solo en el dominio principal. Nunca en los subdominios de los
             negocios (panel y /book con datos de clientes); www ya redirige al apex. */}
         {/* id distinto de "clarity": un elemento con id="clarity" queda como window.clarity y el
@@ -101,7 +103,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="ms-clarity-init" strategy="lazyOnload">
           {`
             if (location.hostname === 'turnos-pro.com') {
-              (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yy5mznhtru");
+              function onFirstInteraction(fn){var done=false,ev=['pointerdown','keydown','scroll','touchstart','mousemove'];function run(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,run,true)});fn();}ev.forEach(function(e){addEventListener(e,run,{passive:true,capture:true})});}
+              (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};onFirstInteraction(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);});})(window,document,"clarity","script","yy5mznhtru");
             }
           `}
         </Script>
@@ -126,13 +129,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <>
             <Script id="meta-pixel" strategy="lazyOnload">
               {`
+                function onFirstInteraction(fn){var done=false,ev=['pointerdown','keydown','scroll','touchstart','mousemove'];function run(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,run,true)});fn();}ev.forEach(function(e){addEventListener(e,run,{passive:true,capture:true})});}
                 !function(f,b,e,v,n,t,s)
                 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
                 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
                 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-                n.queue=[];t=b.createElement(e);t.async=!0;
+                n.queue=[];onFirstInteraction(function(){t=b.createElement(e);t.async=!0;
                 t.src=v;s=b.getElementsByTagName(e)[0];
-                s.parentNode.insertBefore(t,s)}(window, document,'script',
+                s.parentNode.insertBefore(t,s)})}(window, document,'script',
                 'https://connect.facebook.net/en_US/fbevents.js');
                 fbq('init', '${pixelId}');
 

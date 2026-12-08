@@ -41,6 +41,8 @@ export default function Page() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
+      {/* El póster del hero es un background por CSS (el navegador lo descubría tarde): precarga con prioridad alta. */}
+      <link rel="preload" as="image" href="/media/hero-salon-v1.webp" fetchPriority="high" />
       <LandingClient />
     </>
   );
