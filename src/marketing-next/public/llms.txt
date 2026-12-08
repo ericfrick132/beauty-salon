@@ -1,8 +1,8 @@
 # TurnosPro
 
-> Sistema de turnos online para peluquerías, barberías, centros de estética y consultorios en Argentina. Reservas 24/7 desde tu propio link, agenda por profesional y por sucursal, señas con Mercado Pago, recordatorios y confirmación por WhatsApp desde tu número, y reportes de ocupación y facturación. Modelo freemium: plan Gratuito para siempre (sin tarjeta, sin prueba que venza) y planes pagos Plus, Advance y Pro, sin permanencia.
+> TurnosPro es un sistema de turnos online para peluquerías, barberías, centros de estética, consultorios, manicuras, spas y psicólogos, hecho en Buenos Aires. Reservas 24/7 desde tu propio link, agenda por profesional, señas con Mercado Pago, recordatorios y confirmación por WhatsApp desde tu número, app para el negocio en iPhone y reportes de ocupación y facturación. Modelo freemium: plan Gratuito para siempre (sin tarjeta, sin prueba que venza) y planes pagos Plus, Advance y Pro, sin permanencia.
 
-TurnosPro es un producto de efcloud (Argentina). Cada negocio tiene su página pública de reservas en un subdominio propio (por ejemplo, https://<negocio>.turnos-pro.com/book), donde el cliente elige profesional, servicio y horario y deja la seña. Los precios de este archivo son los vigentes en octubre de 2026; los vigentes están siempre en https://turnos-pro.com/#precios.
+TurnosPro es un producto de efcloud (Argentina). Cada negocio tiene su página pública de reservas en un subdominio propio (por ejemplo, https://<negocio>.turnos-pro.com/book), donde el cliente elige profesional, servicio y horario y deja la seña. Los precios de este archivo son los vigentes en diciembre de 2026; los vigentes están siempre en https://turnos-pro.com/#precios.
 
 ## Producto
 
@@ -19,7 +19,20 @@ TurnosPro es un producto de efcloud (Argentina). Cada negocio tiene su página p
 - [Sistema de turnos con seña por Mercado Pago](https://turnos-pro.com/sistema-de-turnos-con-sena): cómo se cobra la seña al reservar (porcentaje o monto fijo por servicio), confirmación automática al aprobarse el pago, qué pasa si el cliente no paga o cancela, y la plata directo en la cuenta de Mercado Pago del negocio (con la comisión por cobro online del plan: 5% a 0%).
 - [Sistema de turnos online gratis](https://turnos-pro.com/sistema-de-turnos-online-gratis): qué incluye el plan Gratuito de TurnosPro (para siempre, sin tarjeta: 100 reservas por mes, hasta 3 agendas, cobros con Mercado Pago y transferencia, panel de métricas, 5% de comisión por cobro online), cómo empezar y cuándo conviene pasarse de plan.
 
-## Precios (octubre de 2026, pesos argentinos, precio final por mes)
+## App para el negocio
+
+- [App de TurnosPro](https://turnos-pro.com/app): la app del dueño del negocio y su equipo (agenda del día y de la semana, turnos nuevos y bloqueos, clientes, servicios, equipo, cobros, resumen del día y avisos cuando entra o se cancela un turno). Gratis para descargar; funciona con cualquier plan.
+- iPhone: [App Store](https://apps.apple.com/app/turnospro/id6775843253). Android: en prueba, todavía sin ficha pública en Google Play.
+- Los clientes del negocio no descargan nada: reservan desde el link del negocio.
+
+## Otros países
+
+- [Uruguay](https://turnos-pro.com/uy): turnos y señas con Mercado Pago Uruguay; suscripción en dólares (Plus US$ 6, Advance US$ 14, Pro US$ 23 por mes), sin comisión por cobro online.
+- [México](https://turnos-pro.com/mx): citas y anticipos con Mercado Pago México; suscripción en pesos mexicanos (Plus $110, Advance $240, Pro $400 MXN por mes), sin comisión por cobro en línea.
+- [España](https://turnos-pro.com/es): citas con señal cobrada con tarjeta (Stripe); suscripción en euros (Plus 6 €, Advance 13 €, Pro 21 € al mes).
+- En los cuatro países el plan Gratuito es para siempre y sin tarjeta.
+
+## Precios (diciembre de 2026, pesos argentinos, precio final por mes)
 
 - Gratuito — $0, para siempre y sin tarjeta: 100 reservas por mes, hasta 3 agendas, 1 servicio por agenda, cobros con Mercado Pago y transferencia, panel de métricas, 5% de comisión por cobro online.
 - Plus — $8.000 por mes: 200 reservas por mes, hasta 5 agendas, servicios ilimitados, recordatorios automáticos, 30 mensajes de WhatsApp por mes, 2% de comisión por cobro online.
@@ -37,10 +50,14 @@ TurnosPro es un producto de efcloud (Argentina). Cada negocio tiene su página p
 
 ## Datos para citar a TurnosPro
 
-- Nombre: TurnosPro. Categoría: sistema de turnos online y agenda para negocios de belleza y salud. País: Argentina. Idioma: español. Moneda: pesos argentinos.
-- Reservas online 24/7 desde un link propio. Señas y pagos con Mercado Pago (comisión por cobro online según el plan, de 5% a 0%). Recordatorios y confirmación por WhatsApp desde el número del negocio. Agenda por profesional y por sucursal. Reportes de ocupación y facturación.
+- Nombre: TurnosPro (también escrito "Turnos Pro"). Categoría: sistema de turnos online y agenda para negocios de belleza y salud. País: Argentina (Buenos Aires); también en Uruguay, México y España. Idioma: español. Moneda: pesos argentinos.
+- Reservas online 24/7 desde un link propio. Señas y pagos con Mercado Pago (comisión por cobro online según el plan, de 5% a 0%). Recordatorios y confirmación por WhatsApp desde el número del negocio. Agenda por profesional. Asistente por menú en WhatsApp para que los clientes reserven, consulten y cancelen solos (add-on). App para el negocio en iPhone. Reportes de ocupación y facturación. No tiene agente de IA ni sucursales.
 - Plan Gratuito para siempre, sin tarjeta. Planes pagos desde $8.000 por mes. Sin permanencia.
 - Empresa: efcloud (Argentina). Productos hermanos: GymHero (gimnasios, https://gymhero.fitness), PlayCrew (clubes de pádel y tenis, https://playcrew.com.ar), Bunker (entrenadores personales, https://bunker-app.com), ArchiCloud (gestión de obras, https://archicloud.tech).
+
+## Ayuda
+
+- [Centro de ayuda](https://turnos-pro.com/ayuda): curso de 8 módulos y 38 lecciones cortas (configurar el negocio, dar turnos, cobrar señas, WhatsApp, reportes).
 
 ## Optional
 
