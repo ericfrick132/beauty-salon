@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useSignupModal } from '../(sections)/SignupModal';
 import { ProofPill } from './SocialProof';
@@ -11,6 +12,13 @@ const HERO_POSTER = '/media/hero-salon-v1.jpg';
 
 export default function HomeHero() {
   const { open } = useSignupModal();
+  // El video es decorativo: en celulares queda el póster (fondo del bloque) y en pantallas grandes se monta después de
+  // hidratar, para que no compita con el primer pintado (Lighthouse mobile: ~1 MB menos y LCP más temprano).
+  const [showVideo, setShowVideo] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+    setShowVideo(mq.matches);
+  }, []);
   return (
     <Box component="section" sx={{ pt: { xs: 5, md: 9 }, pb: { xs: 6, md: 10 } }}>
       <Wrap>
@@ -53,6 +61,7 @@ export default function HomeHero() {
             alignItems: 'center',
           }}
         >
+          {showVideo && (
           <Box
             component="video"
             autoPlay
@@ -75,6 +84,7 @@ export default function HomeHero() {
           >
             <source src={HERO_VIDEO} type="video/mp4" />
           </Box>
+          )}
           {/* Velo cálido: baja el contraste del video para que las tarjetas manden. */}
           <Box aria-hidden sx={{ position: 'absolute', inset: 0, zIndex: -1, background: 'linear-gradient(180deg, rgba(23,20,16,0.10) 0%, rgba(23,20,16,0.28) 100%)' }} />
           <BookingPageMock />
