@@ -43,6 +43,13 @@ namespace BookingPro.API.Utilities
         private const string DirectoryUrl = BaseUrl + DirectoryPath;
         private const int MaxRelatedLinks = 12;
 
+        /// <summary>
+        /// Una página del directorio (índice, ciudad o rubro de una ciudad) se indexa y va al sitemap recién con 3 negocios
+        /// o más: con 1 o 2 es una página flaca que compite con la del propio negocio. Con menos se sirve igual (para que
+        /// los links funcionen y cada negocio tenga su lugar en la lista) pero con noindex.
+        /// </summary>
+        public const int MinBusinessesToIndex = 3;
+
         // Orden alfabético sin culturas (producción corre .NET en modo "globalization-invariant" y no tiene
         // es-AR): se compara el nombre sin tildes ni mayúsculas.
         private static readonly IComparer<string> ByName = Comparer<string>.Create((a, b) =>
@@ -157,7 +164,7 @@ namespace BookingPro.API.Utilities
                     }).ToList()
                 }
             };
-            return new DirectoryPage(title, description, url, Shell(title, description, url, body.ToString(), ld));
+            return new DirectoryPage(title, description, url, Shell(title, description, url, body.ToString(), ld, noindex: total < MinBusinessesToIndex));
         }
 
         public static DirectoryPage? City(IReadOnlyList<DirectoryBusiness> all, string citySlug)
@@ -233,7 +240,7 @@ namespace BookingPro.API.Utilities
                 Breadcrumb(("Inicio", BaseUrl + "/"), ("Negocios", DirectoryUrl + "/"), (city.Name, url)),
                 BusinessList($"Negocios con turnos online en {city.Name}", city.Businesses, city.Name)
             };
-            return new DirectoryPage(title, description, canonical, Shell(title, description, canonical, body.ToString(), ld));
+            return new DirectoryPage(title, description, canonical, Shell(title, description, canonical, body.ToString(), ld, noindex: n < MinBusinessesToIndex));
         }
 
         public static DirectoryPage? CityRubro(IReadOnlyList<DirectoryBusiness> all, string citySlug, string rubroSlug)
@@ -312,21 +319,24 @@ namespace BookingPro.API.Utilities
                 Breadcrumb(("Inicio", BaseUrl + "/"), ("Negocios", DirectoryUrl + "/"), (city.Name, BaseUrl + CityPath(city.Slug)), (rubro.Plural, url)),
                 BusinessList($"{where} con turnos online", list, city.Name)
             };
-            return new DirectoryPage(title, description, url, Shell(title, description, url, body.ToString(), ld));
+            return new DirectoryPage(title, description, url, Shell(title, description, url, body.ToString(), ld, noindex: list.Count < MinBusinessesToIndex));
         }
 
-        /// <summary>Solo URLs con contenido: el índice, cada ciudad y cada rubro de cada ciudad que tenga negocios.</summary>
+        /// <summary>
+        /// Solo URLs indexables: el índice, cada ciudad y cada rubro de cada ciudad con al menos MinBusinessesToIndex
+        /// negocios (las demás se sirven con noindex y no van acá).
+        /// </summary>
         public static string Sitemap(IReadOnlyList<DirectoryBusiness> all)
         {
             var sb = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
             var cities = Cities(all);
-            if (cities.Count > 0) sb.Append($"  <url><loc>{DirectoryUrl}/</loc></url>\n");
-            foreach (var city in cities)
+            if (cities.Count > 0 && all.Count >= MinBusinessesToIndex) sb.Append($"  <url><loc>{DirectoryUrl}/</loc></url>\n");
+            foreach (var city in cities.Where(c => c.Businesses.Count >= MinBusinessesToIndex))
             {
                 var groups = RubroGroups(city.Businesses);
                 // Si la ciudad tiene un solo rubro, su canónica es la página del rubro: va esa sola.
                 if (OnlyRubro(groups) == null) sb.Append($"  <url><loc>{BaseUrl}{CityPath(city.Slug)}</loc></url>\n");
-                foreach (var g in groups.Where(g => g.Rubro != null))
+                foreach (var g in groups.Where(g => g.Rubro != null && g.Businesses.Count >= MinBusinessesToIndex))
                     sb.Append($"  <url><loc>{BaseUrl}{RubroPath(city.Slug, g.Rubro!.Slug)}</loc></url>\n");
             }
             sb.Append("</urlset>\n");

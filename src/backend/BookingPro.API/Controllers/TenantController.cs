@@ -45,12 +45,15 @@ namespace BookingPro.API.Controllers
                 string? logoUrl = null;
                 string? businessKind = null;
                 object? savedTheme = null;
+                // Opt-out del directorio (Configuración → General): la página de reservas de un negocio que se ocultó
+                // también sale con noindex (App.tsx). Default true, igual que la columna.
+                var isListed = true;
                 try
                 {
                     var row = await _context.Tenants
                         .AsNoTracking()
                         .Where(t => t.Id == tenant.Id)
-                        .Select(t => new { t.OnboardingCompletedAt, t.OwnerName, t.LogoUrl, t.BusinessKind, t.ThemeOverrides })
+                        .Select(t => new { t.OnboardingCompletedAt, t.OwnerName, t.LogoUrl, t.BusinessKind, t.ThemeOverrides, t.IsListed })
                         .FirstOrDefaultAsync();
                     if (row != null)
                     {
@@ -58,6 +61,7 @@ namespace BookingPro.API.Controllers
                         ownerName = row.OwnerName;
                         logoUrl = TenantLogo.Usable(row.LogoUrl);
                         businessKind = row.BusinessKind;
+                        isListed = row.IsListed;
                         // El tema que guardó el negocio (onboarding o Configuración → Apariencia) pisa al del
                         // vertical: así la página pública de reservas se ve igual que el panel.
                         if (!string.IsNullOrWhiteSpace(row.ThemeOverrides))
@@ -100,6 +104,7 @@ namespace BookingPro.API.Controllers
                     onboardingCompletedAt,
                     ownerName,
                     logoUrl,
+                    isListed,
                 };
 
                 return Ok(config);

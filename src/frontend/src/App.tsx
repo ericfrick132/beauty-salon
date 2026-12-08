@@ -244,6 +244,17 @@ function App() {
       setTenantConfig(config);
       applyTheme(config.theme);
       document.title = config.businessName || 'Turnos Pro';
+      // Un negocio que se ocultó del directorio de TurnosPro (Configuración → General) no quiere aparecer en Google:
+      // su página de reservas sale con noindex. El login y el panel ya van con X-Robots-Tag desde nginx.
+      if (config.isListed === false) {
+        let robots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+        if (!robots) {
+          robots = document.createElement('meta');
+          robots.name = 'robots';
+          document.head.appendChild(robots);
+        }
+        robots.content = 'noindex';
+      }
       
       // Cambiar favicon basado en el vertical
       const favicon = document.querySelector("link[rel*='icon']") as HTMLLinkElement;

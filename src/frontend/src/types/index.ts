@@ -22,6 +22,8 @@ export interface ThemeConfiguration {
 export interface TenantConfig {
   tenantId: string;
   businessName: string;
+  /** false = el negocio se ocultó del directorio público: su página de reservas va con noindex. */
+  isListed?: boolean;
   /** Rubro elegido en el onboarding (barberia, salon_belleza…): fotos y look del panel y la página pública. */
   businessKind?: string | null;
   vertical: 'barbershop' | 'beautysalon' | 'aesthetics';
