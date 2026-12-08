@@ -41,6 +41,9 @@ namespace BookingPro.API.Utilities
                 path.StartsWith("/api/mercadopago/oauth/callback") ||
                 path.StartsWith("/api/webhooks/") ||
                 path.StartsWith("/api/public/tenant-by-email") ||
+                // Contadores agregados de toda la plataforma para la prueba social de la home (PublicStatsController,
+                // sin tenant): en turnos-pro.com respondía "Tenant not found" y la home nunca mostraba números.
+                path.StartsWith("/api/public/stats") ||
                 // Password reset resolves the account by email / from the token's
                 // tenant claim, so it must work from any host (incl. the apex and the
                 // mobile app) without a tenant in context.

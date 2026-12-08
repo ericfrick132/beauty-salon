@@ -110,7 +110,12 @@ export interface RealTestimonial {
   url?: string;
 }
 
-export const REAL_TESTIMONIALS: RealTestimonial[] = [];
+// Los mismos testimonios reales que usa el onboarding de la app de iOS (los pasó Eric; OnboardingFlow.swift).
+export const REAL_TESTIMONIALS: RealTestimonial[] = [
+  { quote: 'Me cambió totalmente el trabajo, te ahorra tiempo y problema con el tema de las señas.', name: 'Gaby Conde', business: 'Esteticista' },
+  { quote: 'Mis turnos incrementaron, ya que los clientes sacan turnos las 24hs.', name: 'Angie Aicardi', business: 'Emprendedora' },
+  { quote: 'Es la solución a tu negocio, súper recomendable.', name: 'Erica Rodriguez', business: 'Dueña de salón' },
+];
 
 export function RealTestimonials() {
   if (REAL_TESTIMONIALS.length === 0) return null;
