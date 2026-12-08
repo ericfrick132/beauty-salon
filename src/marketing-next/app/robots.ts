@@ -1,14 +1,11 @@
 import { brand } from '@/app/(lib)/brand';
 
-// Bots que usan la web para entrenar modelos de IA: no rastrean nada. Los buscadores y los de búsqueda
-// con IA (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot) siguen entrando: de ahí salen
-// las citas del llms.txt.
+// Bots de entrenamiento de IA que siguen bloqueados (decisión del 10/11/2026). Desde el 08/12/2026 GPTBot, ClaudeBot,
+// anthropic-ai y Google-Extended pueden leer el sitio público (pedido de Eric: que TurnosPro aparezca cuando
+// alguien le pregunta a un asistente por un sistema de turnos). PerplexityBot, OAI-SearchBot, ChatGPT-User y
+// Claude-SearchBot nunca estuvieron bloqueados. Todos respetan los Disallow de '*' (paneles, demos, API).
 const AI_TRAINING_BOTS = [
-  'GPTBot',
-  'ClaudeBot',
-  'anthropic-ai',
   'CCBot',
-  'Google-Extended',
   'Applebot-Extended',
   'Bytespider',
   'meta-externalagent',
@@ -21,6 +18,9 @@ const AI_TRAINING_BOTS = [
   'PanguBot',
 ];
 
+/** Lo que no se rastrea: el panel, el login, las demos interactivas y la API. */
+const PRIVATE_PATHS = ['/admin', '/dashboard', '/demo-admin', '/demo-app', '/login', '/api/'];
+
 export default function robots() {
   const isProd = process.env.NODE_ENV === 'production';
   return {
@@ -30,7 +30,7 @@ export default function robots() {
             userAgent: '*',
             allow: '/',
             // Demos y paneles: no hace falta que los rastreen.
-            disallow: ['/admin', '/dashboard', '/demo-admin', '/demo-app', '/login', '/api/'],
+            disallow: PRIVATE_PATHS,
           },
           { userAgent: AI_TRAINING_BOTS, disallow: '/' },
         ]
