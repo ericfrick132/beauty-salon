@@ -246,6 +246,14 @@ export default function Footer({ tagline, findUsLabel, countryLinks }: FooterPro
               </MuiLink>
               <MuiLink
                 component={Link}
+                href="/app"
+                underline="hover"
+                sx={{ color: 'rgba(244,239,230,0.7)', fontSize: '0.92rem', '&:hover': { color: palette.paper } }}
+              >
+                App para tu negocio
+              </MuiLink>
+              <MuiLink
+                component={Link}
                 href="/ayuda"
                 underline="hover"
                 sx={{ color: 'rgba(244,239,230,0.7)', fontSize: '0.92rem', '&:hover': { color: palette.paper } }}

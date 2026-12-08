@@ -1,5 +1,6 @@
 import { brand } from '@/app/(lib)/brand';
 import { pricingContent } from '@/app/(lib)/content';
+import { APP_STORE_URL, PLAY_STORE_URL, appOperatingSystems } from '@/app/(lib)/stores';
 
 /** Un Offer por plan (Gratuito, Plus, Advance, Pro), precio mensual. */
 export function planOffers(
@@ -23,13 +24,24 @@ export function planOffers(
   }));
 }
 
+const ORG_ID = `${brand.brand_domain}/#organization`;
+
+/**
+ * TurnosPro como marca. sameAs: solo perfiles que son nuestros (Instagram @turnos.pro, la página de Facebook y
+ * las fichas de las tiendas; Google Play cuando tenga ficha pública). El LinkedIn es de EFCloud, la empresa.
+ */
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: brand.brand_name,
+    alternateName: 'Turnos Pro',
+    description: 'TurnosPro, sistema de turnos online para negocios que trabajan con turnos: peluquerías, barberías, estética, consultorios y más.',
     url: brand.brand_domain,
     logo: `${brand.brand_domain}${brand.logo_url}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+    areaServed: ['AR', 'UY', 'MX', 'ES'],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -37,30 +49,69 @@ export function organizationSchema() {
         email: brand.support_email,
         telephone: brand.support_phone,
         areaServed: 'AR',
+        availableLanguage: 'es',
       },
     ],
-    sameAs: ['https://www.linkedin.com/company/efcloud'],
-  } as const;
+    sameAs: [brand.instagram_url, brand.facebook_url, APP_STORE_URL, ...(PLAY_STORE_URL ? [PLAY_STORE_URL] : [])],
+    parentOrganization: { '@type': 'Organization', name: 'EFCloud', url: 'https://efcloud.tech', sameAs: [brand.linkedin_url] },
+  };
 }
 
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'TurnosPro',
+    alternateName: 'TurnosPro, sistema de turnos online',
+    url: `${brand.brand_domain}/`,
+    inLanguage: brand.lang,
+    publisher: { '@id': ORG_ID },
+  };
+}
+
+/** El sistema web (panel + página de reservas de cada negocio), con un Offer por plan en ARS. */
 export function softwareAppSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: brand.brand_name,
+    description: 'Sistema de turnos online: página de reservas propia, señas con Mercado Pago, recordatorios y confirmación por WhatsApp, agenda por profesional y métricas.',
     applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Sistema de turnos online',
     operatingSystem: 'Web',
+    inLanguage: brand.lang,
     offers: planOffers('ARS'),
     url: `${brand.brand_domain}${brand.marketing_path}`,
+    publisher: { '@id': ORG_ID },
     featureList: [
-      'Plan gratuito para siempre, sin tarjeta',
-      'Reservas con seña',
-      'MercadoPago integrado',
-      'Recordatorios automáticos por WhatsApp',
-      'Agenda online 24/7',
-      'Reportes en vivo',
-      'Reducción de ausencias',
+      'Plan Gratuito para siempre, sin tarjeta',
+      'Página de reservas propia (tunegocio.turnos-pro.com)',
+      'Señas con Mercado Pago en la cuenta del negocio',
+      'Recordatorios y confirmación por WhatsApp desde el número del negocio (desde Plus)',
+      'Asistente por menú en WhatsApp (add-on)',
+      'Agenda por profesional',
+      'Turnos recurrentes (desde Advance)',
+      'Cupones de descuento (desde Advance)',
+      'Ficha e historial de clientes (Pro)',
+      'Métricas y reportes',
     ],
+  };
+}
+
+/** App del negocio (iPhone y, cuando tenga ficha pública, Android). Gratis de descargar: el plan se paga aparte. */
+export function mobileAppSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'TurnosPro',
+    description: 'App de TurnosPro para el dueño del negocio: agenda del día, turnos nuevos y bloqueos, clientes, servicios, equipo, cobros y avisos al instante cuando entra o se cancela un turno.',
+    operatingSystem: appOperatingSystems().join(', '),
+    applicationCategory: 'BusinessApplication',
+    inLanguage: 'es',
+    installUrl: [APP_STORE_URL, ...(PLAY_STORE_URL ? [PLAY_STORE_URL] : [])],
+    downloadUrl: [APP_STORE_URL, ...(PLAY_STORE_URL ? [PLAY_STORE_URL] : [])],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'ARS' },
+    publisher: { '@id': ORG_ID },
   };
 }
 
@@ -76,26 +127,6 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
   } as const;
 }
 
-export function videoSchema({ url, name, description }: { url: string; name: string; description: string }) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'VideoObject',
-    name,
-    description,
-    thumbnailUrl: [`${brand.brand_domain}${brand.og_image}`],
-    uploadDate: new Date().toISOString(),
-    contentUrl: url,
-    publisher: {
-      '@type': 'Organization',
-      name: brand.brand_name,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${brand.brand_domain}${brand.logo_url}`,
-      },
-    },
-  } as const;
-}
-
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
@@ -106,38 +137,5 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
       name: it.name,
       item: new URL(it.path, brand.brand_domain).toString(),
     })),
-  } as const;
-}
-
-export function articleSchema({
-  headline,
-  description,
-  path,
-  datePublished,
-  dateModified,
-}: {
-  headline: string;
-  description: string;
-  path: string;
-  datePublished: string;
-  dateModified?: string;
-}) {
-  const url = new URL(path, brand.brand_domain).toString();
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline,
-    description,
-    inLanguage: brand.lang,
-    datePublished,
-    dateModified: dateModified ?? datePublished,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: [`${brand.brand_domain}${brand.og_image}`],
-    author: { '@type': 'Organization', name: brand.brand_name, url: brand.brand_domain },
-    publisher: {
-      '@type': 'Organization',
-      name: brand.brand_name,
-      logo: { '@type': 'ImageObject', url: `${brand.brand_domain}${brand.logo_url}` },
-    },
   } as const;
 }

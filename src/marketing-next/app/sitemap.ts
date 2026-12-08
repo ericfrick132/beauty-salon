@@ -35,6 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // /app: la app del negocio (iOS; Android cuando tenga ficha pública).
+  const appPage: MetadataRoute.Sitemap = [
+    { url: `${base}/app`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.7 },
+  ];
+
   const legal: MetadataRoute.Sitemap = ['/privacidad', '/terminos'].map((p) => ({
     url: `${base}${p}`,
     lastModified: new Date('2026-06-04'),
@@ -52,5 +57,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LECCIONES.map((l) => ({ url: `${base}/ayuda/${l.slug}`, lastModified: l.actualizado ? new Date(l.actualizado) : ayudaDate, changeFrequency: 'monthly' as const, priority: 0.5 })),
   ];
 
-  return [...home, ...countryPages, ...verticalPages, ...ayuda, ...legal];
+  return [...home, ...countryPages, ...verticalPages, ...appPage, ...ayuda, ...legal];
 }
