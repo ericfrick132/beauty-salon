@@ -47,6 +47,9 @@ Artículos publicados que tienen datos de la competencia (validar):
    - Sitemaps → enviar `https://turnos-pro.com/sitemap.xml`, `https://turnos-pro.com/blog/sitemap.xml` y `https://turnos-pro.com/negocios/sitemap.xml`. La cuenta de servicio del loop no tiene permiso para enviarlos: darle "Completo" o hacerlo a mano.
    - Inspección de URLs → "Solicitar indexación" de: `https://turnos-pro.com/`, `https://turnos-pro.com/app`, `https://turnos-pro.com/sistema-de-turnos-para-spa`, `https://turnos-pro.com/sistema-de-turnos-para-psicologos` y los 3 artículos nuevos del blog (cuando estén publicados).
    - Ya no pedir `/negocios/plottier/peluquerias/`: con 1 negocio ahora va con noindex (mínimo 3).
+   - Pedir también la indexación de `/blog/mejor-sistema-de-turnos-online-argentina/`: al 08/12 figura "Rastreada: actualmente sin indexar" (último rastreo el 04/09). Ahora está reescrita.
+   - `/register` figura "Enviada e indexada" (aparecía por "turnos pro"). Desde el 08/12 sale con `X-Robots-Tag: noindex` y se cae en el próximo rastreo. Para que sea ya: Eliminaciones → "Nueva solicitud" → `https://turnos-pro.com/register`.
+   - Estado al 08/12 (Inspección de URLs): indexadas `/`, `/sistema-de-turnos-para-peluquerias`, `/reservas-online` y `/negocios/`; sin conocer `/app`, `/sistema-de-turnos-para-spa` y `/sistema-de-turnos-para-psicologos`.
 2. **Bing Webmaster Tools:** agregar el sitio con "Importar desde Google Search Console" (lo más rápido: trae la verificación y los sitemaps). Si preferís la meta, cargar el código en DO como build var `NEXT_PUBLIC_BING_VERIFICATION` del componente frontend (BUILD_TIME) y redeployar. IndexNow ya está activo (`fc0c3ccec3a1b4b8900764baacb33ad9.txt`).
 
 ### b. Fichas de las tiendas
