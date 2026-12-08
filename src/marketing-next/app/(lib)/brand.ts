@@ -12,7 +12,9 @@ export const brand = {
   support_phone: '+1 689 256 4251',
   demo_booking_url: 'https://wa.me/16892564251?text=Hola!%20Quiero%20una%20demo%20de%20TurnosPro',
   demo_video_url: 'https://www.loom.com/embed/6c2b52a60e9d4c1d8fae6e60d5b3b111',
-  instagram_url: 'https://www.instagram.com/turnospro',
+  // Cuenta real de la marca (Business Manager efcloud.tech): @turnos.pro. 'instagram.com/turnospro' no es nuestra.
+  instagram_url: 'https://www.instagram.com/turnos.pro/',
+  facebook_url: 'https://www.facebook.com/883842968149563',
   whatsapp_url: 'https://wa.me/16892564251',
   linkedin_url: 'https://www.linkedin.com/company/efcloud',
 } as const;

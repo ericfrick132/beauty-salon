@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Box, Typography } from '@mui/material';
 import { verticalLinks } from '@/app/(lib)/vertical-links';
+import StoreBadges from '../StoreBadges';
 import { AssistantMock, BookingPageMock, DepositMock, WeekAgendaMock, WhatsAppReminderMock } from './Mocks';
 import { Accent, CheckList, PlusBadge, ProductCard, Section, SectionHead, Wrap, home, sans, titleSx } from './ui';
 
@@ -215,8 +216,6 @@ export function RubrosSection() {
   );
 }
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/turnospro/id6775843253';
-
 export function AppSection() {
   return (
     <Section id="app-movil" py={{ xs: 5, md: 8 }}>
@@ -228,10 +227,12 @@ export function AppSection() {
                 Tu agenda, <Accent>también en el bolsillo.</Accent>
               </Typography>
               <Typography sx={{ mt: 2, mb: 3, fontFamily: sans, fontSize: { xs: '1rem', md: '1.1rem' }, color: home.inkSoft, lineHeight: 1.55, maxWidth: 520 }}>
-                Mirá los turnos del día, tus clientes y tu caja desde la app para iPhone.
+                Mirá los turnos del día, tus clientes y lo que cobraste desde la app de TurnosPro para tu negocio.
+                Tus clientes no descargan nada: reservan desde tu link.
               </Typography>
-              <Box component="a" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Descargar TurnosPro en el App Store" sx={{ display: 'inline-block', lineHeight: 0 }}>
-                <Box component="img" src="/landing/assets/img/app-store-badge.svg" alt="Consíguelo en el App Store" sx={{ height: 52, width: 'auto', display: 'block' }} />
+              <StoreBadges height={52} />
+              <Box component={Link} href="/app" sx={{ display: 'inline-block', mt: 2, fontFamily: sans, fontSize: '0.95rem', color: home.ink, fontWeight: 600 }}>
+                Qué hace la app →
               </Box>
             </Box>
             <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center' }}>

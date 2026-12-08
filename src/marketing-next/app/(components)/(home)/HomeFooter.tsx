@@ -4,9 +4,8 @@ import { Box, Typography } from '@mui/material';
 import { brand } from '@/app/(lib)/brand';
 import { verticalLinks, featureLinks, blogLinks } from '@/app/(lib)/vertical-links';
 import IntegrationsStrip from '../IntegrationsStrip';
+import StoreBadges from '../StoreBadges';
 import { BrandMark, Wrap, home, sans } from './ui';
-
-const APP_STORE_URL = 'https://apps.apple.com/app/id6775843253';
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -37,8 +36,8 @@ export default function HomeFooter() {
             <Typography sx={{ fontFamily: sans, fontSize: '0.95rem', color: 'rgba(244,239,230,0.65)', lineHeight: 1.6, maxWidth: 320 }}>
               Reservas online, señas con Mercado Pago y recordatorios por WhatsApp para negocios que trabajan con turnos.
             </Typography>
-            <Box component="a" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Descargar TurnosPro en el App Store" sx={{ display: 'inline-block', mt: 2.5, lineHeight: 0 }}>
-              <Box component="img" src="/landing/assets/img/app-store-badge.svg" alt="Consíguelo en el App Store" sx={{ height: 44, width: 'auto' }} />
+            <Box sx={{ mt: 2.5 }}>
+              <StoreBadges height={44} />
             </Box>
           </Box>
 
@@ -64,6 +63,7 @@ export default function HomeFooter() {
             {/* /negocios lo sirve el backend (directorio público), igual que /blog: <a> común, no next/link. */}
             <Box component="a" href="/negocios/" sx={linkSx}>Negocios que usan TurnosPro</Box>
             <Box component="a" href="/blog/" sx={linkSx}>Blog</Box>
+            <Box component={Link} href="/app" sx={linkSx}>App para tu negocio</Box>
             <Box component={Link} href="/ayuda" sx={linkSx}>Centro de ayuda</Box>
             <Box component={Link} href="/demo-admin" sx={linkSx}>Demo del panel</Box>
             <Box component={Link} href="/demo-app" sx={linkSx}>Demo de reservas</Box>
