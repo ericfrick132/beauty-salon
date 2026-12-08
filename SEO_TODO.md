@@ -17,7 +17,7 @@ Lo que no se pudo cerrar desde el repo: datos que tiene que confirmar Eric, dato
 | 9 | **Texto del interruptor del directorio en Configuración → General.** Ahora, además de sacar al negocio de `/negocios`, pone noindex en su página de reservas. | Panel (no se tocó). | Texto propuesto: "Mostrar mi negocio en el directorio de TurnosPro y en Google. Si lo apagás, tu página de reservas sigue funcionando, pero no aparece en buscadores." | **→ 08/12: resuelto en Settings.tsx: "Mostrar mi negocio en el directorio de TurnosPro y en Google".**
 | 10 | **"El número que conectás con un QR"** (`/reservas-online`). | `verticals.ts`. | Confirmar si los recordatorios salen por la API oficial de WhatsApp o por una conexión con QR. El texto tiene que decir lo que pasa. | **→ 08/12: es correcto: el número de cada negocio se conecta escaneando un QR; la línea de WhatsApp de TurnosPro usa la API oficial de Meta (confirmado por Eric el 28/10, IntegrationsStrip.tsx). No se cambia.**
 | 11 | **Mail de contacto en el JSON-LD y en las fichas.** Hoy es `eric.frick@efcloud.tech`. | `brand.ts`. | Si hay una casilla de la marca (por ejemplo, hola@turnos-pro.com), cambiarla ahí. |
-| 12 | **Código de verificación de Bing.** | Build var `NEXT_PUBLIC_BING_VERIFICATION` (nueva). | Ver tarea 3.a. |
+| 12 | **Código de verificación de Bing.** | Build var `NEXT_PUBLIC_BING_VERIFICATION` (nueva). | Ver tarea 3.a. | **→ 08/12: no hace falta, el sitio se importó desde Search Console ya verificado.**
 
 ## 2. Competidores a verificar
 
@@ -42,6 +42,14 @@ Artículos publicados que tienen datos de la competencia (validar):
 ## 3. Tareas fuera del repo, en orden
 
 ### a. Search Console y Bing
+
+**Hecho el 08/12 (desde el Chrome de Eric):**
+- Search Console: `sitemap.xml` y `blog/sitemap.xml` reenviados (56 y 9 URLs leídas). `/negocios/sitemap.xml` no se envió: hoy está vacío a propósito (menos de 3 negocios por ciudad).
+- Indexación pedida: `/app`, `/sistema-de-turnos-para-spa` y `/sistema-de-turnos-para-psicologos`. En la cuarta Search Console respondió "Cuota superada" (la cuota diaria es por cuenta). **Mañana:** `https://turnos-pro.com/`, `/blog/mejor-sistema-de-turnos-online-argentina/`, `/blog/como-cobrar-sena-turno-mercado-pago/`, `/blog/como-bajar-el-ausentismo-con-recordatorios-por-whatsapp/`, `/blog/turnos-online-gratis-que-incluye-y-cuando-conviene-pagar/`, `/alternativas/agendapro` y `/alternativas/booksy`.
+- Retirada temporal de `https://turnos-pro.com/register` enviada (6 meses; se puede cancelar desde "Retirada de URLs").
+- Bing Webmaster Tools: cuenta creada con eric.frick@efcloud.tech, turnos-pro.com importado desde Search Console (verificado, solo ese sitio; los otros 7 de efcloud quedaron sin importar) y los 2 sitemaps enviados. No hace falta `NEXT_PUBLIC_BING_VERIFICATION`. Bing tiene un informe "AI Performance" (beta) para ver apariciones en Copilot.
+
+Lo de abajo queda como referencia:
 
 1. **Search Console** (propiedad `sc-domain:turnos-pro.com`, ya verificada por DNS):
    - Sitemaps → enviar `https://turnos-pro.com/sitemap.xml`, `https://turnos-pro.com/blog/sitemap.xml` y `https://turnos-pro.com/negocios/sitemap.xml`. La cuenta de servicio del loop no tiene permiso para enviarlos: darle "Completo" o hacerlo a mano.
