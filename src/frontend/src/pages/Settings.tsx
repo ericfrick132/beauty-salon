@@ -851,13 +851,14 @@ const Settings: React.FC = () => {
                         }))}
                       />
                     }
-                    label="Mostrar mi negocio en el directorio de TurnosPro"
+                    label="Mostrar mi negocio en el directorio de TurnosPro y en Google"
                   />
                   <Typography variant="body2" color="text.secondary">
                     Tu negocio aparece en turnos-pro.com/negocios, en la página de tu ciudad y de tu rubro, con el
                     nombre, el rubro, la dirección, hasta 5 servicios y el botón para reservar. No se muestran el
                     teléfono, el mail ni los precios. Aparecen los negocios con ciudad o dirección cargada y turnos
-                    en los últimos 90 días.
+                    en los últimos 90 días. Si lo apagás, tu página de reservas sigue funcionando con tu link, pero no
+                    aparece en Google ni en el directorio.
                   </Typography>
                 </Grid>
               )}
