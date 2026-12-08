@@ -168,7 +168,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-08',
   },
   {
     ...verticalLinks[1],
@@ -267,7 +267,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-08',
   },
   {
     ...verticalLinks[2],
@@ -360,7 +360,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-08',
   },
   {
     ...verticalLinks[3],
@@ -458,7 +458,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-03',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-08',
   },
   {
     // Rubro uñas/manicura (keyword-map A, 03/11). Hechos: límites y precios de /api/subscription-plans y
@@ -681,7 +681,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-11-11',
-    dateModified: '2026-11-11',
+    dateModified: '2026-12-08',
   },
   {
     // Rubro psicólogos (keyword-map A: "ampliar consultorios a psicólogos", 20/11). Hechos: precios y límites
@@ -890,7 +890,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-09-04',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-08',
   },
   {
     // Landing de funcionalidad (señas). Cada afirmación sale del backend:

@@ -13,7 +13,8 @@ export function absUrl(path: string) {
 export function pageAlternates(path: string): NonNullable<Metadata['alternates']> {
   return {
     canonical: path,
-    languages: { [brand.lang]: path },
+    // Páginas sin versión por país: es-AR y x-default apuntan a la misma URL.
+    languages: { [brand.lang]: path, 'x-default': path },
   };
 }
 

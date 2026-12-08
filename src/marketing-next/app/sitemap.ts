@@ -8,7 +8,11 @@ import { LECCIONES } from '@/app/(lib)/curso';
 // /blog tampoco va acá: lo sirve el backend con su propio sitemap (/blog/sitemap.xml, listado en robots.txt).
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = brand.brand_domain;
-  const now = new Date();
+  // lastmod = último cambio real del contenido (no la hora del build: Google deja de creerle al sitemap si todo
+  // cambia en cada deploy). Al tocar el copy de la home o de los países, actualizar estas fechas.
+  // El chequeo de SEO del build (scripts/seo-check.mjs) falla si una URL sale con la fecha de hoy sin que esté acá.
+  const HOME_LASTMOD = new Date('2026-12-08');
+  const COUNTRY_LASTMOD = new Date('2026-11-04');
 
   // Home de Argentina + versiones por país (/uy, /mx, /es) con hreflang recíproco.
   const languages: Record<string, string> = {
@@ -17,12 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'x-default': `${base}/`,
   };
   const home: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0, alternates: { languages } },
+    { url: `${base}/`, lastModified: HOME_LASTMOD, changeFrequency: 'weekly', priority: 1.0, alternates: { languages } },
   ];
 
   const countryPages: MetadataRoute.Sitemap = MARKET_COUNTRY_LIST.map((c) => ({
     url: `${base}${c.path}`,
-    lastModified: now,
+    lastModified: COUNTRY_LASTMOD,
     changeFrequency: 'weekly',
     priority: 0.9,
     alternates: { languages },
