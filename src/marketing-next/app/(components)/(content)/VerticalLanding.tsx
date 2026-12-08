@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { VerticalContent } from '@/app/(lib)/verticals';
-import { verticalLinks, blogLinks } from '@/app/(lib)/vertical-links';
+import { verticalLinks, blogLinks, guideBySlug } from '@/app/(lib)/vertical-links';
 import ContentShell from './ContentShell';
 import PageHero from './PageHero';
 import Prose from './Prose';
@@ -78,6 +78,12 @@ export default function VerticalLanding({ v }: { v: VerticalContent }) {
               <a href={blogLinks[0].path}>cuál es el mejor sistema de turnos online en Argentina</a>.
             </p>
           </div>
+        )}
+        {guideBySlug[v.slug] && (
+          <p>
+            Guía relacionada: <a href={guideBySlug[v.slug].path}>{guideBySlug[v.slug].label}</a>. Y si manejás el día
+            desde el celular, mirá la <Link href="/app">app de TurnosPro para tu negocio</Link>.
+          </p>
         )}
       </Prose>
 

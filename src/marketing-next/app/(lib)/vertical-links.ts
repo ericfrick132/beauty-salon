@@ -27,4 +27,25 @@ export const verticalPathByBusinessType: Record<string, string> = Object.fromEnt
 // /blog lo sirve el backend (blog central), no el export: se linkea con <a> común, no con next/link.
 export const blogLinks = [
   { path: '/blog/mejor-sistema-de-turnos-online-argentina/', label: 'Mejor sistema de turnos online en Argentina' },
+  { path: '/blog/como-cobrar-sena-turno-mercado-pago/', label: 'Cómo cobrar seña con Mercado Pago' },
+  { path: '/blog/como-bajar-el-ausentismo-con-recordatorios-por-whatsapp/', label: 'Cómo bajar el ausentismo con WhatsApp' },
+  { path: '/blog/turnos-online-gratis-que-incluye-y-cuando-conviene-pagar/', label: 'Turnos online gratis: cuándo conviene pagar' },
 ];
+
+const GUIDE_SENA = { path: '/blog/como-cobrar-sena-turno-mercado-pago/', label: 'cómo cobrar seña por un turno con Mercado Pago' };
+const GUIDE_AUSENTISMO = { path: '/blog/como-bajar-el-ausentismo-con-recordatorios-por-whatsapp/', label: 'cómo bajar el ausentismo con recordatorios por WhatsApp' };
+const GUIDE_GRATIS = { path: '/blog/turnos-online-gratis-que-incluye-y-cuando-conviene-pagar/', label: 'turnos online gratis: qué incluye y cuándo conviene pagar' };
+
+/** Guía del blog que acompaña cada landing (enlazado interno landing → blog; el blog ya enlaza a las landings). */
+export const guideBySlug: Record<string, { path: string; label: string }> = {
+  'sistema-de-turnos-para-peluquerias': GUIDE_SENA,
+  'sistema-de-turnos-para-centros-de-estetica': GUIDE_SENA,
+  'sistema-de-turnos-para-manicuras': GUIDE_SENA,
+  'sistema-de-turnos-para-spa': GUIDE_SENA,
+  'sistema-de-turnos-para-barberias': GUIDE_AUSENTISMO,
+  'sistema-de-turnos-para-consultorios': GUIDE_AUSENTISMO,
+  'sistema-de-turnos-para-psicologos': GUIDE_AUSENTISMO,
+  'reservas-online': GUIDE_AUSENTISMO,
+  'sistema-de-turnos-con-sena': GUIDE_SENA,
+  'sistema-de-turnos-online-gratis': GUIDE_GRATIS,
+};
