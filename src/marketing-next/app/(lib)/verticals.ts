@@ -908,7 +908,7 @@ export const verticals: VerticalContent[] = [
     h1: 'Sistema de turnos con seña por Mercado Pago',
     eyebrow: 'Señas con Mercado Pago',
     intro: [
-      'Un turno sin seña es una promesa; un turno con seña es un compromiso. Con TurnosPro cobrás la seña del turno online con Mercado Pago en el mismo momento en que el cliente reserva: elige servicio, profesional y horario en tu web de turnos, paga desde el celular y el turno se confirma solo cuando Mercado Pago aprueba el pago.',
+      'Un turno sin seña es una promesa; un turno con seña es un compromiso. Con TurnosPro, sistema de turnos online, cobrás la seña del turno online con Mercado Pago en el mismo momento en que el cliente reserva: elige servicio, profesional y horario en tu web de turnos, paga desde el celular y el turno se confirma solo cuando Mercado Pago aprueba el pago.',
       'La plata entra directo en tu cuenta de Mercado Pago, que conectás una sola vez desde el panel. TurnosPro no cobra por turno: según el plan se descuenta una comisión del cobro online, que va de 5% en Gratuito a 0% en Pro. Vos elegís qué servicios piden seña, de cuánto y a qué clientes.',
     ],
     sections: [
@@ -999,7 +999,7 @@ export const verticals: VerticalContent[] = [
     h1: 'Sistema de turnos online gratis, para siempre y sin tarjeta',
     eyebrow: 'Plan gratuito',
     intro: [
-      'TurnosPro tiene un plan Gratuito de verdad: no es una prueba que se vence ni te pide tarjeta. Te registrás con tu mail, cargás tus servicios y tus horarios y en el día ya tenés tu link de reservas para compartir por WhatsApp o Instagram, con 100 reservas por mes incluidas.',
+      'TurnosPro, sistema de turnos online, tiene un plan Gratuito de verdad: no es una prueba que se vence ni te pide tarjeta. Te registrás con tu mail, cargás tus servicios y tus horarios y en el día ya tenés tu link de reservas para compartir por WhatsApp o Instagram, con 100 reservas por mes incluidas.',
       'Tus clientes reservan solos las 24 horas, vos cobrás con Mercado Pago o transferencia y ves cómo viene el mes en el panel de métricas. Cuando tu agenda crece, te pasás de plan desde el panel; mientras tanto, no pagás nada.',
     ],
     sections: [

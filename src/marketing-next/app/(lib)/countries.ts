@@ -183,7 +183,7 @@ export const MARKET_COUNTRIES: Record<MarketCountryCode, MarketCountry> = {
       label: 'TurnosPro en Uruguay',
       h1: 'Tu agenda de turnos online, con señas y recordatorios por WhatsApp',
       intro: [
-        'Tus clientes reservan solos las 24 horas desde tu página de turnos, pagan la seña con Mercado Pago y reciben el recordatorio por WhatsApp. Vos te olvidás de anotar en el cuaderno y de perseguir confirmaciones.',
+        'TurnosPro es un sistema de turnos online: tus clientes reservan solos las 24 horas desde tu página de turnos, pagan la seña con Mercado Pago y reciben el recordatorio por WhatsApp. Vos te olvidás de anotar en el cuaderno y de perseguir confirmaciones.',
         'Hecho para peluquerías, barberías, centros de estética, consultorios y profesionales independientes de Montevideo y todo Uruguay. Precios en dólares, horario de Montevideo y teléfonos +598.',
       ],
       cta: 'Empezar gratis',
@@ -284,7 +284,7 @@ export const MARKET_COUNTRIES: Record<MarketCountryCode, MarketCountry> = {
       label: 'TurnosPro en México',
       h1: 'Tu agenda de citas en línea, con anticipos y recordatorios por WhatsApp',
       intro: [
-        'Tus clientes agendan solos las 24 horas desde tu página de citas, pagan el anticipo con Mercado Pago y reciben el recordatorio por WhatsApp. Tú te olvidas de la libreta y de perseguir confirmaciones.',
+        'TurnosPro es un sistema de citas en línea: tus clientes agendan solos las 24 horas desde tu página de citas, pagan el anticipo con Mercado Pago y reciben el recordatorio por WhatsApp. Tú te olvidas de la libreta y de perseguir confirmaciones.',
         'Hecho para estéticas, barberías, salones de belleza, consultorios y profesionales independientes de CDMX, Guadalajara, Monterrey y todo México. Precios en pesos mexicanos y celulares +52.',
       ],
       cta: 'Empezar gratis',
@@ -376,7 +376,7 @@ export const MARKET_COUNTRIES: Record<MarketCountryCode, MarketCountry> = {
       label: 'TurnosPro en España',
       h1: 'Tu agenda de citas online, con señal y recordatorios por WhatsApp',
       intro: [
-        'Tus clientes reservan solos las 24 horas desde tu página de citas, pagan la señal con tarjeta y reciben el recordatorio por WhatsApp. Tú te olvidas de la libreta y de perseguir confirmaciones.',
+        'TurnosPro es un software de citas online: tus clientes reservan solos las 24 horas desde tu página de citas, pagan la señal con tarjeta y reciben el recordatorio por WhatsApp. Tú te olvidas de la libreta y de perseguir confirmaciones.',
         'Hecho para peluquerías, barberías, centros de estética, clínicas y profesionales autónomos de Madrid, Barcelona, Valencia y toda España. Precios en euros, horario peninsular y móviles +34.',
       ],
       cta: 'Empezar gratis',
