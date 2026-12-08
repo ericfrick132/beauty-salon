@@ -20,6 +20,9 @@ const fraunces = Fraunces({
   // Variable font — weight + opsz/SOFT axes controlled via font-variation-settings inline.
   axes: ['SOFT', 'opsz'],
   variable: '--font-fraunces',
+  // 121 KB y solo para títulos de las páginas internas: sin preload, para que no compita con el primer pintado
+  // (el fallback Georgia viene con métricas ajustadas por next/font, sin salto de layout).
+  preload: false,
 });
 // Títulos sans de la home (estilo Ascend: grotesk con tracking negativo, sin itálicas).
 const inter = Inter({
@@ -32,6 +35,7 @@ const mono = JetBrains_Mono({
   display: 'swap',
   weight: ['400', '500'],
   variable: '--font-mono',
+  preload: false,
 });
 
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
@@ -88,11 +92,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <TurnstileInstaller />
           </ThemeProvider>
         </ThemeRegistry>
+        {/* Analítica (Clarity, GA4, pixel de Meta) con lazyOnload: carga después del evento load y no compite con el
+            primer pintado (Lighthouse mobile contaba los 166 KB de gtag dentro del LCP). */}
         {/* Microsoft Clarity: solo en el dominio principal. Nunca en los subdominios de los
             negocios (panel y /book con datos de clientes); www ya redirige al apex. */}
         {/* id distinto de "clarity": un elemento con id="clarity" queda como window.clarity y el
             snippet (c[a]=c[a]||function…) ya no crearía la función. */}
-        <Script id="ms-clarity-init" strategy="afterInteractive">
+        <Script id="ms-clarity-init" strategy="lazyOnload">
           {`
             if (location.hostname === 'turnos-pro.com') {
               (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yy5mznhtru");
@@ -104,9 +110,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Script
               id="ga4-src"
               src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="ga4-init" strategy="afterInteractive">
+            <Script id="ga4-init" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -118,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         {pixelId && (
           <>
-            <Script id="meta-pixel" strategy="afterInteractive">
+            <Script id="meta-pixel" strategy="lazyOnload">
               {`
                 !function(f,b,e,v,n,t,s)
                 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
