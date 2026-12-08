@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { HOME_TITLE, HOME_DESCRIPTION } from '@/app/(lib)/homeMeta';
 
 // /turnos es un duplicado exacto de la home: canonical a '/' y noindex,follow
 // para que Google consolide señales en la home y no indexe esta copia.
 export const metadata: Metadata = {
-  title: 'Turnos Pro | Agenda con IA, señas con MercadoPago y WhatsApp',
-  description: '80% menos cancelaciones: agente de IA que confirma turnos por WhatsApp, señas con MercadoPago y recordatorios automáticos.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   alternates: { canonical: '/' },
   robots: { index: false, follow: true },
 };

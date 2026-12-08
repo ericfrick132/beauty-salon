@@ -27,7 +27,6 @@ import {
   AddCircle,
   Assessment,
   AttachMoney,
-  AutoAwesome,
   Block as BlockIcon,
   CalendarToday,
   Close,
@@ -72,7 +71,7 @@ import {
   type PayMethod,
 } from './data';
 import { CalendarScreen, CustomersScreen, DashboardScreen } from './ScreensMain';
-import { AgentScreen, BotScreen, PaymentsScreen, ReportsScreen, ServicesScreen } from './ScreensMore';
+import { BotScreen, PaymentsScreen, ReportsScreen, ServicesScreen } from './ScreensMore';
 import type { Demo, ScreenId } from './types';
 
 const BANNER_H = 36;
@@ -111,7 +110,6 @@ const MENU: MenuNode[] = [
       { text: 'Suscripción', icon: <CreditCard fontSize="small" /> },
       { text: 'Mensajería', icon: <WhatsApp fontSize="small" /> },
       { text: 'Bot de Confirmación', icon: <SmartToy fontSize="small" />, screen: 'bot', badge: 'Nuevo' },
-      { text: 'Agente IA', icon: <AutoAwesome fontSize="small" />, screen: 'agent', badge: 'Nuevo' },
       { text: 'MercadoPago', icon: <AccountBalance fontSize="small" /> },
       { text: 'Chytapay', icon: <AccountBalance fontSize="small" /> },
     ],
@@ -194,24 +192,6 @@ async function adminTour(p: Pilot, isMobile: boolean) {
   p.caption('El cliente responde SI y el turno se confirma solo en tu agenda');
   await p.sleep(3400);
 
-  await navTo(p, 'agent', isMobile);
-  p.caption('El Agente IA atiende tu WhatsApp las 24 hs y agenda turnos nuevos');
-  await p.sleep(1800);
-  const tried = new Set<string>();
-  for (let i = 0; i < 8 && !p.exists('[data-tour="agent-done"]'); i++) {
-    const opt = await p.find(() => {
-      const opts = p.all('[data-tour="agent-opt"]');
-      return opts.find((o) => o.textContent === 'Sí, dale')
-        ?? opts.find((o) => o.textContent === 'Hola! quería sacar un turno')
-        ?? opts.find((o) => o.textContent && o.textContent !== '¿Cuánto sale el corte?' && o.textContent !== 'Mejor otro horario' && !tried.has(o.textContent));
-    }, 6000);
-    if (opt.textContent) tried.add(opt.textContent);
-    await p.tap(opt);
-    await p.sleep(1200);
-  }
-  await p.find('[data-tour="agent-done"]', 6000);
-  p.caption('Turno nuevo en tu agenda, sin que toques el celular');
-  await p.sleep(3200);
 
   await navTo(p, 'reports', isMobile);
   p.caption('Y ves cuánto facturás, por servicio y por profesional');
@@ -508,7 +488,6 @@ export default function DemoAdmin() {
               {screen === 'payments' && <PaymentsScreen demo={demo} />}
               {screen === 'reports' && <ReportsScreen demo={demo} />}
               {screen === 'bot' && <BotScreen demo={demo} />}
-              {screen === 'agent' && <AgentScreen demo={demo} />}
             </Box>
           )}
         </Box>

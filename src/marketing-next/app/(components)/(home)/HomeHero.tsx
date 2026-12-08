@@ -20,7 +20,7 @@ export default function HomeHero() {
             Tu agenda <Accent>llena</Accent>, sin contestar un mensaje.
           </Typography>
           <Typography sx={{ mt: { xs: 2.5, md: 3 }, mx: 'auto', maxWidth: 620, fontFamily: sans, fontSize: { xs: '1.05rem', md: '1.25rem' }, color: home.inkSoft, lineHeight: 1.5, letterSpacing: '-0.01em' }}>
-            Link de reservas, señas por Mercado Pago y recordatorios por WhatsApp. Gratis para empezar.
+            TurnosPro es un sistema de turnos online: tu link de reservas, señas por Mercado Pago y recordatorios por WhatsApp. Gratis para empezar.
           </Typography>
           <Box sx={{ mt: { xs: 3.5, md: 4 }, display: 'flex', gap: 1.25, justifyContent: 'center', flexWrap: 'wrap' }}>
             <PrimaryButton onClick={() => open()}>Empezá gratis</PrimaryButton>

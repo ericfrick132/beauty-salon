@@ -1,31 +1,33 @@
 import type { Metadata } from 'next';
 import { brand } from '@/app/(lib)/brand';
 import { countryAlternates } from '@/app/(lib)/seo';
-import { organizationSchema, softwareAppSchema, faqSchema } from '@/app/(lib)/schema';
+import { HOME_TITLE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION } from '@/app/(lib)/homeMeta';
+import { organizationSchema, websiteSchema, softwareAppSchema, mobileAppSchema, faqSchema } from '@/app/(lib)/schema';
 import { faqs, pricingContent } from '@/app/(lib)/content';
 import LandingClient from '@/app/(components)/(sections)/LandingClient';
 
 export const metadata: Metadata = {
-  title: 'TurnosPro | Agenda con IA, señas con MercadoPago y WhatsApp',
-  description:
-    '80% menos cancelaciones: agente de IA que confirma turnos por WhatsApp, señas con MercadoPago y recordatorios automáticos.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   alternates: countryAlternates('/'),
   openGraph: {
-    title: 'TurnosPro | Agenda con IA, señas con MercadoPago y WhatsApp',
-    description:
-      'Publica tu web de turnos, activa pagos anticipados y un agente de IA que confirma tus turnos por WhatsApp. Sin descargas ni apps nativas.',
+    title: HOME_TITLE,
+    description: HOME_OG_DESCRIPTION,
     url: `${brand.brand_domain}${brand.marketing_path}`,
     siteName: brand.brand_name,
     images: [{ url: brand.og_image, width: 1200, height: 630 }],
-    locale: brand.lang,
+    locale: 'es_AR',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', title: HOME_TITLE, description: HOME_OG_DESCRIPTION, images: [brand.og_image] },
 };
 
 export default function Page() {
   const jsonLd = [
     organizationSchema(),
+    websiteSchema(),
     softwareAppSchema(),
+    mobileAppSchema(),
     // FAQ general + el de precios que muestra PricingSection (#precios).
     faqSchema([...faqs, ...pricingContent.comparison.faqs]),
   ];

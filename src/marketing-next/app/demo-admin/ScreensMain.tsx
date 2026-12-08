@@ -32,7 +32,6 @@ import {
   AccountBalance,
   Add,
   AttachMoney,
-  AutoAwesome,
   CalendarToday,
   ChevronLeft,
   ChevronRight,
@@ -129,7 +128,6 @@ export function DashboardScreen({ demo }: { demo: Demo }) {
           <Typography sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#92400E', mr: 1 }}>Probá esto</Typography>
           <Chip icon={<CalendarToday sx={{ fontSize: 16 }} />} label="Agendá un turno" onClick={() => go('calendar')} sx={{ bgcolor: '#fff', border: `1px solid ${ui.line}` }} />
           <Chip icon={<SmartToy sx={{ fontSize: 16 }} />} label="El bot confirma por WhatsApp" onClick={() => go('bot')} sx={{ bgcolor: '#fff', border: `1px solid ${ui.line}` }} />
-          <Chip icon={<AutoAwesome sx={{ fontSize: 16 }} />} label="Pedile un turno al Agente IA" onClick={() => go('agent')} sx={{ bgcolor: '#fff', border: `1px solid ${ui.line}` }} />
           <Chip icon={<PhoneIphone sx={{ fontSize: 16 }} />} label="Reservá como cliente" component="a" href="/demo-app" clickable sx={{ bgcolor: '#fff', border: `1px solid ${ui.line}` }} />
         </CardContent>
       </Card>
@@ -283,7 +281,7 @@ function RecentActivity({ demo }: { demo: Demo }) {
       upcoming[0] && { icon: <SmartToy fontSize="small" />, color: ui.whatsapp, title: `${name(upcoming[0])} confirmó por WhatsApp`, sub: `${serviceById(upcoming[0].serviceId).name} · ${fmtShort(upcoming[0].start)} ${fmtTime(upcoming[0].start)}`, time: 'Ahora mismo' },
       upcoming[1] && { icon: <EventAvailable fontSize="small" />, color: ui.primary, title: 'Cliente nuevo - reserva', sub: `${name(upcoming[1])} reservó desde tu link`, time: 'Hace 1 hora' },
       upcoming[2] && { icon: <AttachMoney fontSize="small" />, color: ui.success, title: 'Seña acreditada', sub: `${money(12000)} por MercadoPago · ${name(upcoming[2])}`, time: 'Hace 2 horas' },
-      upcoming[3] && { icon: <AutoAwesome fontSize="small" />, color: '#7C3AED', title: 'El Agente IA agendó un turno', sub: `${name(upcoming[3])} · ${serviceById(upcoming[3].serviceId).name}`, time: 'Hace 3 horas' },
+      upcoming[3] && { icon: <EventAvailable fontSize="small" />, color: ui.primary, title: 'Turno reservado desde tu link', sub: `${name(upcoming[3])} · ${serviceById(upcoming[3].serviceId).name}`, time: 'Hace 3 horas' },
       upcoming[4] && { icon: <WhatsApp fontSize="small" />, color: '#c62828', title: 'Reserva cancelada', sub: `${name(upcoming[4])} avisó por WhatsApp · el horario se liberó`, time: 'Ayer' },
     ].filter(Boolean) as Array<{ icon: JSX.Element; color: string; title: string; sub: string; time: string }>;
     return list;

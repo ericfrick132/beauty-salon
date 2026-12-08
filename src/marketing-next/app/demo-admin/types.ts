@@ -1,6 +1,6 @@
 import type { Booking, Customer, PayMethod } from './data';
 
-export type ScreenId = 'dashboard' | 'calendar' | 'customers' | 'services' | 'payments' | 'reports' | 'bot' | 'agent';
+export type ScreenId = 'dashboard' | 'calendar' | 'customers' | 'services' | 'payments' | 'reports' | 'bot';
 
 export type Demo = {
   today: Date;
