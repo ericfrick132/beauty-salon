@@ -49,3 +49,9 @@ export const guideBySlug: Record<string, { path: string; label: string }> = {
   'sistema-de-turnos-con-sena': GUIDE_SENA,
   'sistema-de-turnos-online-gratis': GUIDE_GRATIS,
 };
+
+/** Comparativas /alternativas/<competidor> (export Next): footers. */
+export const alternativeLinks = [
+  { path: '/alternativas/agendapro', label: 'Alternativa a AgendaPro' },
+  { path: '/alternativas/booksy', label: 'Alternativa a Booksy' },
+];

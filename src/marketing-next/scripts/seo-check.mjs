@@ -102,6 +102,7 @@ function expectedTypes(path) {
   if (['/uy', '/mx', '/es'].includes(path)) return ['BreadcrumbList', 'SoftwareApplication', 'FAQPage'];
   if (path === '/app') return ['BreadcrumbList', 'MobileApplication', 'FAQPage'];
   if (path.startsWith('/sistema-de-turnos') || path === '/reservas-online') return ['BreadcrumbList', 'SoftwareApplication', 'FAQPage'];
+  if (path.startsWith('/alternativas/')) return ['BreadcrumbList', 'FAQPage'];
   if (path === '/ayuda') return ['BreadcrumbList'];
   return [];
 }
@@ -123,6 +124,8 @@ const FORBIDDEN = [
   // El plan A medida puede hablar de cadenas con sucursales; lo que no existe es cargar sucursales en Pro.
   [/(plan Pro|en Pro)[^.]{0,40}(cargás|cargar|varias|más de una)( las| tus)?\s+sucursal|(cargás|cargar|varias|más de una)( las| tus)?\s+sucursal[^.]{0,40}(plan Pro|en Pro)|por sucursal/i, 'promete sucursales en Pro (no existen)'],
   [/aggregateRating|"@type":\s*"Review"/i, 'AggregateRating/Review sin reseñas reales'],
+  // Un solo número de contacto: la línea de ventas 2669. El +1 689 256 4251 era el viejo.
+  [/16892564251|689 256 4251/, 'número de WhatsApp viejo (+1 689); usar la línea 2669'],
 ];
 
 const APP_STORE_URL = (() => {

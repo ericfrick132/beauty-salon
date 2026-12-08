@@ -2,7 +2,7 @@ import { Box, Container, Grid, IconButton, Link as MuiLink } from '@mui/material
 import Link from 'next/link';
 import { brand } from '@/app/(lib)/brand';
 import { palette } from '@/app/(lib)/theme';
-import { verticalLinks, featureLinks, blogLinks } from '@/app/(lib)/vertical-links';
+import { verticalLinks, featureLinks, blogLinks, alternativeLinks } from '@/app/(lib)/vertical-links';
 import IntegrationsStrip from './IntegrationsStrip';
 import StoreBadges from './StoreBadges';
 
@@ -244,6 +244,17 @@ export default function Footer({ tagline, findUsLabel, countryLinks }: FooterPro
               >
                 Blog
               </MuiLink>
+              {!countryLinks && alternativeLinks.map((x) => (
+                <MuiLink
+                  key={x.path}
+                  component={Link}
+                  href={x.path}
+                  underline="hover"
+                  sx={{ color: 'rgba(244,239,230,0.7)', fontSize: '0.92rem', '&:hover': { color: palette.paper } }}
+                >
+                  {x.label}
+                </MuiLink>
+              ))}
               <MuiLink
                 component={Link}
                 href="/app"

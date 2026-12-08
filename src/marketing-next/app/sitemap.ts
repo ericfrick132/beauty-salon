@@ -3,6 +3,7 @@ import { brand } from '@/app/(lib)/brand';
 import { verticals } from '@/app/(lib)/verticals';
 import { MARKET_COUNTRY_LIST } from '@/app/(lib)/countries';
 import { LECCIONES } from '@/app/(lib)/curso';
+import { alternatives } from '@/app/(lib)/alternativas';
 
 // /turnos queda afuera a propósito: es duplicado de la home (canonical '/', noindex).
 // /blog tampoco va acá: lo sirve el backend con su propio sitemap (/blog/sitemap.xml, listado en robots.txt).
@@ -44,6 +45,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/app`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.7 },
   ];
 
+  // /alternativas/<competidor>: comparativas con la fuente y la fecha de los datos del competidor.
+  const alternativePages: MetadataRoute.Sitemap = alternatives.map((a) => ({
+    url: `${base}${a.path}`,
+    lastModified: new Date(a.dateModified),
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }));
+
   const legal: MetadataRoute.Sitemap = ['/privacidad', '/terminos'].map((p) => ({
     url: `${base}${p}`,
     lastModified: new Date('2026-06-04'),
@@ -61,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LECCIONES.map((l) => ({ url: `${base}/ayuda/${l.slug}`, lastModified: l.actualizado ? new Date(l.actualizado) : ayudaDate, changeFrequency: 'monthly' as const, priority: 0.5 })),
   ];
 
-  return [...home, ...countryPages, ...verticalPages, ...appPage, ...ayuda, ...legal];
+  return [...home, ...countryPages, ...verticalPages, ...appPage, ...alternativePages, ...ayuda, ...legal];
 }

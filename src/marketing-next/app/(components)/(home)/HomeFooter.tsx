@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Box, Typography } from '@mui/material';
 import { brand } from '@/app/(lib)/brand';
-import { verticalLinks, featureLinks, blogLinks } from '@/app/(lib)/vertical-links';
+import { verticalLinks, featureLinks, blogLinks, alternativeLinks } from '@/app/(lib)/vertical-links';
 import IntegrationsStrip from '../IntegrationsStrip';
 import StoreBadges from '../StoreBadges';
 import { BrandMark, Wrap, home, sans } from './ui';
@@ -63,6 +63,11 @@ export default function HomeFooter() {
             {/* /negocios lo sirve el backend (directorio público), igual que /blog: <a> común, no next/link. */}
             <Box component="a" href="/negocios/" sx={linkSx}>Negocios que usan TurnosPro</Box>
             <Box component="a" href="/blog/" sx={linkSx}>Blog</Box>
+            {alternativeLinks.map((x) => (
+              <Box key={x.path} component={Link} href={x.path} sx={linkSx}>
+                {x.label}
+              </Box>
+            ))}
             <Box component={Link} href="/app" sx={linkSx}>App para tu negocio</Box>
             <Box component={Link} href="/ayuda" sx={linkSx}>Centro de ayuda</Box>
             <Box component={Link} href="/demo-admin" sx={linkSx}>Demo del panel</Box>
