@@ -73,7 +73,7 @@ export const verticals: VerticalContent[] = [
         paragraphs: [
           'El problema número uno de una peluquería no es conseguir turnos, es que la gente venga. Un balayage de tres horas que se cae a último momento es una tarde de facturación perdida.',
           'Por eso TurnosPro integra señas con MercadoPago en el flujo de reserva. Vos decidís qué servicios exigen seña y de cuánto; la clienta paga desde el celular al reservar y el dinero entra en tu propia cuenta de MercadoPago (en el plan Pro, sin comisión de TurnosPro; en los demás planes la comisión por cobro va del 1% al 5%). Cuando hay plata de por medio, la gente avisa si no puede venir y el horario se libera para otra persona.',
-          'Los negocios que usan señas y recordatorios con TurnosPro reportan hasta un 80% menos de cancelaciones. Es la diferencia entre una agenda llena en papel y una agenda llena en la caja.',
+          'La seña no garantiza que vengan todas, pero cambia la conversación: quien ya pagó avisa si no puede venir, y vos tenés tiempo de darle ese horario a otra clienta. Es la diferencia entre una agenda llena en papel y una agenda llena en la caja.',
         ],
       },
       {
@@ -213,7 +213,7 @@ export const verticals: VerticalContent[] = [
           'Seña parcial o pago completo, según el servicio.',
           'Cobros directo en tu cuenta de MercadoPago.',
           'Comisión por cobro online de 5% a 0%, según el plan.',
-          'Hasta 80% menos cancelaciones combinando señas y recordatorios.',
+          'El turno queda tomado recién cuando entra la seña.',
         ],
       },
       {
@@ -227,7 +227,7 @@ export const verticals: VerticalContent[] = [
         h2: 'Catálogo de servicios con precios claros',
         paragraphs: [
           'Corte, corte y barba, barba sola, afeitado con toalla caliente, diseño, color: cada servicio con su precio, su duración y qué barbero lo hace. El catálogo se ve en tu sitio de reservas, así el cliente sabe qué va a pagar antes de sentarse, y la agenda sabe cuánto va a durar.',
-          'Si tenés más de un local, en el plan Pro cargás las sucursales y cada una tiene su equipo y su agenda. Y con los reportes y métricas ves qué barbero factura más, qué días se llenan y qué servicios conviene empujar.',
+          'Con los reportes y métricas ves qué barbero factura más, qué días se llenan y qué servicios conviene empujar.',
         ],
       },
       {
@@ -247,7 +247,7 @@ export const verticals: VerticalContent[] = [
     faqs: [
       {
         q: '¿Sirve para una barbería con varios barberos?',
-        a: 'Sí. Cada barbero tiene su propia agenda, sus horarios y sus servicios. El cliente elige con quién cortarse y solo ve los horarios libres de esa persona. En el plan Pro también podés cargar más de una sucursal.',
+        a: 'Sí. Cada barbero tiene su propia agenda, sus horarios y sus servicios. El cliente elige con quién cortarse y solo ve los horarios libres de esa persona. No pagás por barbero: el plan Gratuito incluye hasta 3 agendas, Plus hasta 5, y Advance y Pro, ilimitadas.',
       },
       {
         q: '¿Puedo cobrar el corte completo por adelantado?',
@@ -286,7 +286,7 @@ export const verticals: VerticalContent[] = [
         paragraphs: [
           'La regla es simple: cuanto más largo y más caro es el tratamiento, más te duele una ausencia. Un sistema de turnos para centros de estética tiene que permitirte exigir una seña antes de bloquear una cabina por dos horas.',
           'En TurnosPro definís, servicio por servicio, si la reserva requiere seña y de qué monto. La clienta paga con MercadoPago desde el celular en el mismo momento en que reserva; si no paga, el turno no se confirma. El dinero va directo a tu cuenta de MercadoPago y TurnosPro no cobra por turno: la comisión por cobro online baja según el plan, hasta 0% en Pro.',
-          'Con señas y recordatorios activos, los negocios que usan TurnosPro reportan hasta un 80% menos de cancelaciones. Para una esteticista, eso es la diferencia entre una agenda que parece llena y una que factura.',
+          'Con la seña paga, la clienta que no puede venir avisa antes, y el recordatorio por WhatsApp le da la oportunidad de hacerlo a tiempo. Para una esteticista, eso es la diferencia entre una agenda que parece llena y una que factura.',
         ],
       },
       {
@@ -300,7 +300,6 @@ export const verticals: VerticalContent[] = [
           'Bloqueos de horario por profesional.',
           'Turnos recurrentes para sesiones periódicas, desde Advance.',
           'Disponibilidad en tiempo real en tu sitio de reservas.',
-          'Varias sucursales, cada una con su equipo y su agenda, en el plan Pro.',
         ],
       },
       {
@@ -406,7 +405,7 @@ export const verticals: VerticalContent[] = [
         h2: 'Señas con MercadoPago para reducir ausencias',
         paragraphs: [
           'Muchos consultorios ya cobran la sesión por adelantado o piden una seña para la primera consulta. TurnosPro lo integra en la reserva: activás cobros con tu propia cuenta de MercadoPago, elegís qué servicios piden seña y el paciente paga desde el celular al reservar. La plata entra en tu cuenta y TurnosPro no cobra por turno: la comisión por cobro online va de 5% en Gratuito a 0% en Pro.',
-          'Con señas y confirmación automática, los negocios que usan TurnosPro reportan hasta un 80% menos de cancelaciones. Para un consultorio con turnos de 45 o 60 minutos, cada ausencia evitada es una sesión más facturada.',
+          'Con la seña paga y la confirmación por WhatsApp, el paciente que no puede venir lo avisa antes y el horario se libera para otro. Para un consultorio con turnos de 45 o 60 minutos, cada ausencia evitada es una sesión más facturada.',
         ],
       },
       {
@@ -576,7 +575,7 @@ export const verticals: VerticalContent[] = [
     // Rubro spa y masajes (keyword-map A: "software para spa", 11/11). Mismos hechos que manicuras
     // (/api/subscription-plans, PlanEntitlementService, Service.RequiresDeposit/DepositPolicy) más:
     // Service.DurationMinutes sin tope (un day spa entra como un servicio), cupones desde Advance y
-    // multi-sucursal solo en Pro (allowMultiLocation). No hay modelo de salas/camillas/equipos ni gift cards:
+    // sin sucursales (allowMultiLocation es solo un flag del plan: no hay modelo ni pantalla de sucursales). No hay modelo de salas/camillas/equipos ni gift cards:
     // la agenda es por profesional y no se promete otra cosa.
     ...verticalLinks[5],
     title: 'Software para spa y masajes: turnos y señas | TurnosPro',
@@ -639,7 +638,7 @@ export const verticals: VerticalContent[] = [
           'Gratuito ($0, para siempre): 100 reservas por mes y hasta 3 agendas, con 1 servicio por agenda. Alcanza para probar con tus tratamientos principales.',
           'Plus ($8.000 por mes): servicios ilimitados para cargar toda tu carta, 200 reservas por mes, hasta 5 agendas, recordatorios automáticos y 30 mensajes de WhatsApp.',
           'Advance ($18.000 por mes): reservas y agendas ilimitadas, turnos recurrentes, cupones de descuento y 100 mensajes de WhatsApp.',
-          'Pro ($30.000 por mes): todo lo de Advance, ficha e historial de clientes, varias sucursales, 250 mensajes de WhatsApp y sin comisión por cobro online.',
+          'Pro ($30.000 por mes): todo lo de Advance, ficha e historial de clientes, 250 mensajes de WhatsApp y sin comisión por cobro online.',
         ],
         after: [
           'Los precios son finales en pesos y no hay permanencia: cambiás de plan desde el panel cuando quieras.',
@@ -813,7 +812,7 @@ export const verticals: VerticalContent[] = [
       {
         h2: 'Tu web de reservas, abierta las 24 horas',
         paragraphs: [
-          'TurnosPro te da un sitio de reservas propio, rápido y pensado para el celular. Cargás tu catálogo de servicios con duración y precio, tus profesionales con sus horarios y, en el plan Pro, tus sucursales. El cliente entra desde el link que compartís en Instagram, en tu perfil de Google o en el estado de WhatsApp, elige servicio, profesional y horario, y reserva sin descargar ninguna app ni crear una cuenta.',
+          'TurnosPro te da un sitio de reservas propio, rápido y pensado para el celular. Cargás tu catálogo de servicios con duración y precio, tus profesionales con sus horarios. El cliente entra desde el link que compartís en Instagram, en tu perfil de Google o en el estado de WhatsApp, elige servicio, profesional y horario, y reserva sin descargar ninguna app ni crear una cuenta.',
           'La disponibilidad se calcula en tiempo real: dos clientes no pueden tomar el mismo horario, los bloqueos que cargás (almuerzo, cursos, vacaciones) no se ofrecen y, desde el plan Advance, los turnos recurrentes se repiten solos. Vos ves todo en una agenda por profesional con vista diaria, semanal y mensual.',
         ],
       },
@@ -834,13 +833,13 @@ export const verticals: VerticalContent[] = [
         paragraphs: [
           'Tus clientes no leen el mail: leen WhatsApp. TurnosPro manda el recordatorio de turnos por WhatsApp desde el número de tu negocio, que conectás con un QR, no desde uno genérico. Elegís con cuántos minutos de anticipación sale y qué dice: la plantilla completa sola el nombre del cliente, el servicio, la fecha y la hora. Le llega a cada turno confirmado que tenga un teléfono cargado, lo haya reservado el cliente por la web o lo hayas cargado vos en la agenda.',
           'Con el bot de confirmación, antes del turno el sistema le pregunta al cliente si viene: responde 1 para confirmar o 2 para cancelar, y también entiende respuestas como "dale" o "no puedo". Si cancela, el horario se libera solo y otra persona lo puede tomar. Los recordatorios y el bot vienen incluidos desde el plan Plus y salen del cupo de mensajes de WhatsApp de tu plan: 30 por mes en Plus, 100 en Advance y 250 en Pro. Si necesitás más, comprás packs.',
-          'Los negocios que combinan señas y recordatorios con TurnosPro reportan hasta un 80% menos de ausencias. Es la diferencia entre agendar turnos y cobrarlos.',
+          'La seña hace que el cliente que no puede venir avise, y el recordatorio le da tiempo de hacerlo: el horario se libera y otra persona lo toma. Es la diferencia entre agendar turnos y cobrarlos.',
         ],
       },
       {
         h2: 'Gestión de clientes y reportes',
         paragraphs: [
-          'En el plan Pro, cada cliente tiene su ficha con historial de turnos y preferencias, así que la persona que atiende sabe quién viene y qué se hizo la última vez. Los reportes te muestran ocupación y facturación por profesional (y por sucursal, en Pro), para saber qué horarios se llenan, qué servicios se venden y a quién conviene darle más agenda.',
+          'En el plan Pro, cada cliente tiene su ficha con historial de turnos y preferencias, así que la persona que atiende sabe quién viene y qué se hizo la última vez. Los reportes te muestran ocupación y facturación por profesional, para saber qué horarios se llenan, qué servicios se venden y a quién conviene darle más agenda.',
         ],
       },
       {
@@ -852,7 +851,7 @@ export const verticals: VerticalContent[] = [
           'Activás las señas con tu cuenta de MercadoPago y, desde Plus, los recordatorios y el bot de confirmación por WhatsApp.',
         ],
         after: [
-          'Todo el proceso lleva 15 minutos. Si venís de un cuaderno, una planilla o de otro sistema, importás tus clientes y seguís.',
+          'Todo el proceso lleva 15 minutos. Si venís de un cuaderno o de una planilla, cargás en la agenda los turnos que ya tenías y seguís.',
         ],
       },
     ],
@@ -886,8 +885,8 @@ export const verticals: VerticalContent[] = [
         a: 'Hay un plan Gratuito para siempre, sin tarjeta, con 100 reservas por mes; los planes pagos cuestan $8.000 (Plus), $18.000 (Advance) y $30.000 (Pro) por mes, precio final en pesos, y no tienen permanencia.',
       },
       {
-        q: '¿Sirve para varios profesionales o varias sucursales?',
-        a: 'Sí. Cada profesional tiene su agenda, sus servicios y sus horarios, y en el plan Pro podés cargar más de una sucursal bajo la misma cuenta. No pagás por profesional: el plan Gratuito incluye hasta 3 agendas, Plus hasta 5 y Advance y Pro, ilimitadas.',
+        q: '¿Sirve para varios profesionales?',
+        a: 'Sí. Cada profesional tiene su agenda, sus servicios y sus horarios. No pagás por profesional: el plan Gratuito incluye hasta 3 agendas, Plus hasta 5 y Advance y Pro, ilimitadas.',
       },
     ],
     datePublished: '2026-09-04',

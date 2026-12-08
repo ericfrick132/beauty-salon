@@ -70,9 +70,7 @@ export default function VerticalLanding({ v }: { v: VerticalContent }) {
               {v.callout ? (
                 <strong>{v.callout}</strong>
               ) : (
-                <>
-                  <strong>Más de 1.200 turnos por mes</strong> pasan por TurnosPro.
-                </>
+                <strong>Arrancás gratis, sin tarjeta, y te pasás de plan cuando lo necesitás.</strong>
               )}{' '}
               Es el mismo producto para todos los
               rubros: si querés ver todas las funciones, mirá la <Link href="/">página principal de TurnosPro</Link>; si
