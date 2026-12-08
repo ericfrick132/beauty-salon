@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { brand } from '@/app/(lib)/brand';
+import { APP_STORE_ID } from '@/app/(lib)/stores';
 import ThemeRegistry from '@/app/(components)/ThemeRegistry';
 import WhatsAppFloat from '@/app/(components)/WhatsAppFloat';
 import TurnstileInstaller from '@/app/(components)/TurnstileInstaller';
@@ -37,6 +38,8 @@ const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 // GA4 + Search Console: se activan solo si la env está seteada en el build (ver src/frontend/Dockerfile).
 const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+// Bing Webmaster Tools (meta msvalidate.01): el código que da Bing al agregar el sitio. Build var en DO, igual que GSC.
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 
 // Canonical + hreflang se definen por página (ver app/(lib)/seo.ts → pageAlternates)
 // para que cada URL sea auto-referencial y no apunte a la home.
@@ -57,7 +60,16 @@ export const metadata: Metadata = {
     ],
     apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
   },
-  ...(gscVerification ? { verification: { google: gscVerification } } : {}),
+  ...(gscVerification || bingVerification
+    ? {
+        verification: {
+          ...(gscVerification ? { google: gscVerification } : {}),
+          ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
+        },
+      }
+    : {}),
+  // Smart App Banner de Safari en iPhone: ofrece la app del negocio (App Store 6775843253) a quien entra al sitio.
+  itunes: { appId: APP_STORE_ID },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
