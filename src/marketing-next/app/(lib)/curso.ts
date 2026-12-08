@@ -75,7 +75,7 @@ export const MODULOS: Modulo[] = [
         // pages/Settings.tsx:949-1014
         slug: 'como-configurar-los-horarios-del-negocio',
         titulo: 'Cómo configurar los horarios del negocio',
-        descripcion: 'A qué hora abrís y cerrás y qué días no atendés.',
+        descripcion: 'Cómo cargar a qué hora abrís y cerrás tu negocio y qué días no atendés.',
         sinonimos: ['horario de atención', 'días cerrados', 'apertura', 'cierre', 'feriados'],
         pasos: [
           'Entrá a "Configuración" › "General" y abrí la pestaña "Servicios".',

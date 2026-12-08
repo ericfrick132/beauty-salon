@@ -14,7 +14,9 @@ ENV NEXT_PUBLIC_META_PIXEL_ID=${NEXT_PUBLIC_META_PIXEL_ID} \
 COPY src/marketing-next/package.json ./
 RUN npm install
 COPY src/marketing-next ./
-RUN npm run build
+# El chequeo de SEO (scripts/seo-check.mjs) corta el deploy si una página pública pierde title, description,
+# canonical, contenido o hreflang, si faltan los badges de las tiendas o si vuelve una afirmación sin fuente.
+RUN npm run build && npm run seo:check
 
 # Build SPA (CRA)
 FROM node:18-alpine as build

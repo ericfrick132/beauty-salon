@@ -4,7 +4,7 @@ import { pageAlternates } from '@/app/(lib)/seo';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad — TurnosPro',
-  description: 'Política de privacidad de TurnosPro.',
+  description: 'Política de privacidad de TurnosPro, sistema de turnos online: qué datos recopilamos, para qué los usamos, con quién los compartimos y tus derechos.',
   alternates: pageAlternates('/privacidad'),
 };
 

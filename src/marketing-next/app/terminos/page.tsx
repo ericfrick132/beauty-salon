@@ -4,7 +4,7 @@ import { pageAlternates } from '@/app/(lib)/seo';
 
 export const metadata: Metadata = {
   title: 'Términos y Condiciones — TurnosPro',
-  description: 'Términos y condiciones de uso de TurnosPro.',
+  description: 'Términos y condiciones de TurnosPro, sistema de turnos online: cuenta, uso, reservas y señas, planes y pagos, baja y cancelación.',
   alternates: pageAlternates('/terminos'),
 };
 

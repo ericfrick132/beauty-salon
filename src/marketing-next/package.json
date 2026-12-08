@@ -6,7 +6,9 @@
     "dev": "next dev -p 3020",
     "build": "next build && node scripts/postbuild.mjs",
     "start": "next start -p 3020",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seo:check": "node scripts/seo-check.mjs",
+    "seo:check:live": "node scripts/seo-check.mjs --live https://turnos-pro.com"
   },
   "dependencies": {
     "@emotion/cache": "^11.11.0",

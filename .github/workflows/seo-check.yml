@@ -1,0 +1,42 @@
+name: SEO del sitio público
+
+# Build del sitio de marketing (Next export) + chequeo de SEO (src/marketing-next/scripts/seo-check.mjs).
+# Falla si una página pública pierde title, description, canonical o contenido renderizado, si se rompe el
+# hreflang entre AR/UY/MX/ES, si desaparecen los badges de las tiendas o si vuelve una afirmación sin fuente.
+# A mano (Run workflow) también revisa el sitio en vivo.
+on:
+  pull_request:
+    paths: ['src/marketing-next/**', 'src/frontend/nginx.prod.conf', '.github/workflows/seo-check.yml']
+  push:
+    branches: [master]
+    paths: ['src/marketing-next/**', 'src/frontend/nginx.prod.conf', '.github/workflows/seo-check.yml']
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/marketing-next
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+          cache-dependency-path: src/marketing-next/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm run seo:check
+
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: node src/marketing-next/scripts/seo-check.mjs --live https://turnos-pro.com
