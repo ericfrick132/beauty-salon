@@ -42,7 +42,10 @@ TurnosPro es un producto de efcloud (Argentina). Cada negocio tiene su página p
 
 ## Comparativas y guías
 
-- [Mejor sistema de turnos online en Argentina (2026)](https://turnos-pro.com/blog/mejor-sistema-de-turnos-online-argentina/): qué tiene que tener y comparación con precios reales.
+- [Mejor sistema de turnos online en Argentina (2026)](https://turnos-pro.com/blog/mejor-sistema-de-turnos-online-argentina/): qué tiene que tener, qué publican TurnosPro, Turnito, Gendu, ReservaSimple y AgendaPro (planes, comisión, Mercado Pago, WhatsApp) y cuándo conviene cada uno.
+- [Cómo cobrar seña por un turno con Mercado Pago](https://turnos-pro.com/blog/como-cobrar-sena-turno-mercado-pago/): cuánto pedir, alias vs link de pago vs seña integrada en la reserva, política de cancelación y devoluciones.
+- [Cómo bajar el ausentismo con recordatorios por WhatsApp](https://turnos-pro.com/blog/como-bajar-el-ausentismo-con-recordatorios-por-whatsapp/): cuándo mandar el recordatorio, qué decir, confirmación con 1 o 2 y qué hacer con las cancelaciones.
+- [Turnos online gratis: qué incluye y cuándo conviene pagar](https://turnos-pro.com/blog/turnos-online-gratis-que-incluye-y-cuando-conviene-pagar/): qué mirar en un plan gratis y la cuenta de cuándo conviene cada plan de TurnosPro según lo que se cobra online.
 - [TurnosPro vs AgendaPro](https://turnos-pro.com/blog/turnospro-vs-agendapro/)
 - [TurnosPro vs Turnito](https://turnos-pro.com/blog/turnospro-vs-turnito/)
 - [Cómo abrir una peluquería](https://turnos-pro.com/blog/como-abrir-una-peluqueria/): local, habilitación, equipamiento, punto de equilibrio y agenda.
