@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ericfrick.turnospro",
+      "sha256_cert_fingerprints": [
+        "60:DE:6B:5A:03:59:B9:43:60:C4:63:90:FD:DC:32:92:4B:25:EB:71:B8:EB:57:B3:7D:60:C8:6F:1E:3D:06:03",
+        "FC:6E:23:5C:3D:78:3A:76:2F:2B:FB:F2:13:2F:24:35:6E:47:52:90:50:0F:E7:FF:51:BB:7C:F7:0D:30:ED:48"
+      ]
+    }
+  }
+]
