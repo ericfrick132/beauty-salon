@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { pageAlternates } from '@/app/(lib)/seo';
+import EmailLink from '@/app/(components)/EmailLink';
 
 export const metadata: Metadata = {
   title: 'Términos y Condiciones — TurnosPro',
@@ -53,7 +54,7 @@ export default function TerminosPage() {
       <p>Podemos actualizar estos Términos. Publicaremos los cambios en esta misma página con su nueva fecha. El uso continuado del servicio implica la aceptación de los cambios.</p>
 
       <h2 style={h2}>12. Contacto</h2>
-      <p>TurnosPro — <a style={link} href="mailto:eric.frick@efcloud.tech">eric.frick@efcloud.tech</a></p>
+      <p>TurnosPro — <EmailLink style={link} /></p>
     </main>
   );
 }

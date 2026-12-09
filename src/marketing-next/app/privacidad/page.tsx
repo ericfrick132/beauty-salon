@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { pageAlternates } from '@/app/(lib)/seo';
+import EmailLink from '@/app/(components)/EmailLink';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad — TurnosPro',
@@ -42,13 +43,13 @@ export default function PrivacidadPage() {
       <p>Tus datos se procesan a través de los servidores de TurnosPro para prestar el servicio. No los compartimos con terceros ajenos a la prestación del servicio, salvo obligación legal.</p>
 
       <h2 style={h2}>7. Tus derechos</h2>
-      <p>Podés solicitar acceder, corregir o eliminar tus datos escribiéndonos a <a style={link} href="mailto:eric.frick@efcloud.tech">eric.frick@efcloud.tech</a>.</p>
+      <p>Podés solicitar acceder, corregir o eliminar tus datos escribiéndonos a <EmailLink style={link} />.</p>
 
       <h2 style={h2}>8. Cambios</h2>
       <p>Podemos actualizar esta política. Publicaremos los cambios en esta misma página con su nueva fecha.</p>
 
       <h2 style={h2}>9. Contacto</h2>
-      <p>TurnosPro — <a style={link} href="mailto:eric.frick@efcloud.tech">eric.frick@efcloud.tech</a></p>
+      <p>TurnosPro — <EmailLink style={link} /></p>
     </main>
   );
 }

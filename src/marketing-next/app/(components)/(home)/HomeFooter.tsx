@@ -5,6 +5,7 @@ import { brand } from '@/app/(lib)/brand';
 import { verticalLinks, featureLinks, blogLinks, alternativeLinks } from '@/app/(lib)/vertical-links';
 import IntegrationsStrip from '../IntegrationsStrip';
 import StoreBadges from '../StoreBadges';
+import EmailLink from '../EmailLink';
 import { BrandMark, Wrap, home, sans } from './ui';
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
@@ -80,7 +81,7 @@ export default function HomeFooter() {
           <Col title="Contacto y legales">
             {brand.whatsapp_url && <Box component="a" href={brand.whatsapp_url} target="_blank" rel="noopener noreferrer" sx={linkSx}>WhatsApp</Box>}
             {brand.instagram_url && <Box component="a" href={brand.instagram_url} target="_blank" rel="noopener noreferrer" sx={linkSx}>Instagram</Box>}
-            <Box component="a" href={`mailto:${brand.support_email}`} sx={linkSx}>{brand.support_email}</Box>
+            <EmailLink sx={linkSx} />
             <Box component={Link} href="/terminos" sx={linkSx}>Términos y condiciones</Box>
             <Box component={Link} href="/privacidad" sx={linkSx}>Política de privacidad</Box>
           </Col>

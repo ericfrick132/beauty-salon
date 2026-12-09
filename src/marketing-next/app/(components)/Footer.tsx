@@ -5,6 +5,7 @@ import { palette } from '@/app/(lib)/theme';
 import { verticalLinks, featureLinks, blogLinks, alternativeLinks } from '@/app/(lib)/vertical-links';
 import IntegrationsStrip from './IntegrationsStrip';
 import StoreBadges from './StoreBadges';
+import EmailLink from './EmailLink';
 
 function InstagramIcon() {
   return (
@@ -320,13 +321,9 @@ export default function Footer({ tagline, findUsLabel, countryLinks }: FooterPro
               >
                 Política de privacidad
               </MuiLink>
-              <MuiLink
-                href={`mailto:${brand.support_email}`}
-                underline="hover"
-                sx={{ color: 'rgba(244,239,230,0.7)', fontSize: '0.92rem', '&:hover': { color: palette.paper } }}
-              >
-                {brand.support_email}
-              </MuiLink>
+              <EmailLink
+                sx={{ color: 'rgba(244,239,230,0.7)', fontSize: '0.92rem', textDecoration: 'none', '&:hover': { color: palette.paper, textDecoration: 'underline' } }}
+              />
             </Box>
           </Grid>
         </Grid>
