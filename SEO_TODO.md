@@ -49,6 +49,10 @@ Artículos publicados que tienen datos de la competencia (validar):
 - Retirada temporal de `https://turnos-pro.com/register` enviada (6 meses; se puede cancelar desde "Retirada de URLs").
 - Bing Webmaster Tools: cuenta creada con eric.frick@efcloud.tech, turnos-pro.com importado desde Search Console (verificado, solo ese sitio; los otros 7 de efcloud quedaron sin importar) y los 2 sitemaps enviados. No hace falta `NEXT_PUBLIC_BING_VERIFICATION`. Bing tiene un informe "AI Performance" (beta) para ver apariciones en Copilot.
 
+**09/12:**
+- Search Console: el pedido de indexación de la home dio "Cuota superada" a las 09:22 ART, antes de que se registrara alguno. El cupo es de la cuenta: lo comparten las sesiones de SEO de los 6 productos. Estado (Inspección de URLs por API): `/` indexada, último rastreo el 04/12, antes de los cambios. `/blog/mejor-sistema-de-turnos-online-argentina/` figura "Rastreada: actualmente sin indexar". `/blog/como-bajar-el-ausentismo-…` y `/blog/turnos-online-gratis-…` figuran "Descubiertas: actualmente sin indexar". `/blog/como-cobrar-sena-…`, `/alternativas/agendapro` y `/alternativas/booksy` todavía no las conoce. Las 7 siguen pendientes; el reintento es el 09/12 a las 20:50 ART, cuando se cumplen 24 h de los pedidos del 08/12.
+- **Bing, URL Submission: 22 URLs enviadas** (cupo de 100 por día): las 7 de arriba, `/app`, `/uy`, `/mx`, `/es`, las 10 landings de rubro y función, y `/blog/`. Respuesta: "Success: 22 URLs submitted Successfully". Bing alimenta a Copilot y a ChatGPT Search.
+
 Lo de abajo queda como referencia:
 
 1. **Search Console** (propiedad `sc-domain:turnos-pro.com`, ya verificada por DNS):
@@ -75,8 +79,8 @@ Borrador del mensaje: `~/Desktop/respuestas-claude/turnospro-pedido-resenas-y-li
 ### d. Directorios de software
 
 **08/12 (con OK de Eric para crear cuentas):**
-- **my.G2** (cuenta con eric.frick@efcloud.tech, entrada con Google): un solo alta publica en G2, Capterra, GetApp y Software Advice. Con la URL sin `https://` (`turnos-pro.com/app`) la verificación pasó (con https se colgaba). Formulario completo: producto TurnosPro, vendedor EFCloud (efcloud.tech), LinkedIn de EFCloud, descripción en inglés, logo y 2 capturas reales, admin con la línea 2669. **Falta que Eric tilde "I agree to G2's Privacy Policy" y "Terms of Use" y haga Submit** (el clasificador no dejó aceptar los términos). Los 3 mails de clientes para pedir reseñas quedaron vacíos a propósito.
-- **Product Hunt** (cuenta @eric_frick, sin newsletters): ficha completa (tagline en inglés, descripción, logo, 3 imágenes reales, categoría Scheduling, tags Calendar/Payments/Productivity, precio "Free Options", Eric como maker y el primer comentario). **Falta que Eric confirme la fecha**: el diálogo quedó abierto con el martes 15/12 (visible desde las 05:01 ART) y el botón "Confirm scheduled date" (el clasificador no dejó confirmarlo). La fecha se puede cambiar después.
+- **my.G2** (cuenta con eric.frick@efcloud.tech, entrada con Google): un solo alta publica en G2, Capterra, GetApp y Software Advice. Con la URL sin `https://` (`turnos-pro.com/app`) la verificación pasó (con https se colgaba). Formulario completo: producto TurnosPro, vendedor EFCloud (efcloud.tech), LinkedIn de EFCloud, descripción en inglés, logo y 2 capturas reales, admin con la línea 2669. 09/12: los tildes de Privacy Policy y Terms of Use están marcados y el formulario está completo, sin errores. **Falta que Eric toque Submit, el botón violeta del final** (el clasificador no me deja enviarlo). Al 09/12 no llegó ningún mail de G2 y `g2.com/products/turnospro` da 404, así que todavía no se envió. Los 3 mails de clientes para pedir reseñas quedaron vacíos a propósito.
+- **Product Hunt** (cuenta @eric_frick, sin newsletters): ficha completa (tagline en inglés, descripción, logo, 3 imágenes reales, categoría Scheduling, tags Calendar/Payments/Productivity, precio "Free Options", Eric como maker y el primer comentario). **Programado:** Eric confirmó la fecha y la página muestra "Successfully Scheduled!". Sale el martes 15/12 a las 05:01 ART. La fecha se puede cambiar desde el editor del post.
 - Capterra no hace falta por separado (lo cubre my.G2).
 
 Lo de abajo queda como referencia:
