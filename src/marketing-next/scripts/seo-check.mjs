@@ -209,6 +209,23 @@ async function checkPage(path, { indexable = true } = {}) {
   if (BADGE_PAGES.includes(path)) checkBadges(url, html);
 }
 
+/** El logo de la Organización (JSON-LD de la home) tiene que ser una imagen real: Google pide al menos 112×112. */
+async function checkLogo() {
+  const { body } = await get('/');
+  const m = body.match(/"logo":"(https:\/\/turnos-pro\.com)?(\/[^"]+\.png)"/);
+  if (!m) return fail(`${DOMAIN}/`, 'JSON-LD Organization sin logo .png');
+  let buf;
+  if (LIVE) buf = Buffer.from(await (await fetch(`${LIVE}${m[2]}`)).arrayBuffer());
+  else {
+    const f = join(OUT, m[2].slice(1));
+    if (!existsSync(f)) return fail(`${DOMAIN}${m[2]}`, 'el logo del JSON-LD no existe');
+    buf = readFileSync(f);
+  }
+  // PNG: ancho y alto en el chunk IHDR (bytes 16-23).
+  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+  if (w < 112 || h < 112) fail(`${DOMAIN}${m[2]}`, `logo de ${w}×${h} (mínimo 112×112)`);
+}
+
 async function checkRobots() {
   const { status, body } = await get('/robots.txt');
   if (status !== 200) return fail(`${DOMAIN}/robots.txt`, `responde ${status}`);
@@ -246,6 +263,7 @@ async function main() {
   for (const u of urls) await checkPage(u.replace(DOMAIN, '') || '/');
   await checkPage('/turnos', { indexable: false });
   await checkRobots();
+  await checkLogo();
 
   if (LIVE) {
     // Las rutas de la app en el dominio principal no se indexan (nginx: X-Robots-Tag).

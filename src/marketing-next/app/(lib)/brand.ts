@@ -7,7 +7,8 @@ export const brand = {
   secondary_keywords: ['señas con MercadoPago', 'recordatorios por WhatsApp', 'agenda online 24/7', 'software de turnos', 'menos ausencias'],
   city_country_variants: ['Argentina', 'Buenos Aires', 'LatAm'],
   og_image: '/og-turnospro.jpg',
-  logo_url: '/logo.png',
+  // Logo de la marca para el JSON-LD (Organization.logo): el ícono de la app, 512×512. /logo.png era un píxel de 1×1.
+  logo_url: '/logo-512.png',
   support_email: 'eric.frick@efcloud.tech',
   // Línea de ventas 2669 (bot de sales-hub y anuncios). El +1 689 256 4251 era el número viejo: un solo número de contacto.
   support_phone: '+54 9 11 2669-3551',
