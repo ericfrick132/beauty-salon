@@ -74,6 +74,12 @@ Borrador del mensaje: `~/Desktop/respuestas-claude/turnospro-pedido-resenas-y-li
 
 ### d. Directorios de software
 
+**08/12 (con OK de Eric para crear cuentas):**
+- **my.G2** (cuenta con eric.frick@efcloud.tech, entrada con Google): un solo alta publica en G2, Capterra, GetApp y Software Advice, así que no hace falta el alta separada de Capterra (pedía un captcha de Cloudflare). La solicitud del producto ("Get listed on G2 Marketplaces", los 4 sitios marcados) se traba en "Evaluating your link…": lo probé con `/#precios`, `/reservas-online` y `/sistema-de-turnos-online-gratis` y nunca termina. No hay error en la consola ni pedidos de red, y nuestro sitio responde 200 a cualquier rastreador. Reintentar desde https://www.g2.com/add_product_requests/new o escribir a soporte (https://support.g2.com).
+- **Product Hunt** (cuenta @eric_frick con eric.frick@efcloud.tech, sin newsletters): ficha de TurnosPro creada como **borrador sin programar** (producthunt.com/my/products): nombre, tagline en inglés "Booking, deposits and WhatsApp reminders for LATAM salons", descripción, logo, imagen y categoría Scheduling. Falta elegir los launch tags, sumar 2 imágenes más (capturas del panel o de la app) y programar la fecha. Un lanzamiento conviene planificarlo: no se lanzó.
+
+Lo de abajo queda como referencia:
+
 - **Capterra, GetApp y Software Advice** (una sola alta de proveedor en Gartner Digital Markets cubre los tres, en español y para Latinoamérica): categoría "Software de reservas" / "Programación de citas", precios (Gratuito $0; Plus, Advance y Pro), capturas y el link a `/app`.
 - **G2:** categoría "Appointment Scheduling" / "Salon Software".
 - **Product Hunt:** lanzar `/app` o el plan Gratuito, con un video corto de la reserva con seña.
