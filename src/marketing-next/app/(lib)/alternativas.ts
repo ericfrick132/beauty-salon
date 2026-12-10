@@ -41,7 +41,7 @@ export const alternatives: AlternativeContent[] = [
     competitor: 'AgendaPro',
     title: 'Alternativa a AgendaPro en Argentina | TurnosPro',
     description:
-      '¿Buscás una alternativa a AgendaPro? TurnosPro, sistema de turnos online, tiene plan gratis, precios en pesos, señas con Mercado Pago y no cobra por profesional.',
+      '¿Buscás una alternativa a AgendaPro? TurnosPro, sistema de turnos online: plan gratis, precios en pesos, señas con Mercado Pago y sin cobro por profesional.',
     h1: 'Alternativa a AgendaPro para negocios de Argentina',
     intro: [
       'Si estás mirando AgendaPro y te preguntás si hay algo más simple o más barato para tu peluquería, barbería, centro de estética o consultorio, esta página es para vos. La escribimos desde TurnosPro, sistema de turnos online, así que ya sabés de qué lado estamos.',
