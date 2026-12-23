@@ -995,7 +995,7 @@ export const verticals: VerticalContent[] = [
     },
     title: 'Sistema de turnos online gratis para siempre | TurnosPro',
     description:
-      'Sistema de turnos online gratis, sin tarjeta ni vencimiento: 100 reservas por mes, hasta 3 agendas, cobros con Mercado Pago y métricas. Empezá en 2 minutos.',
+      'Sistema y agenda de turnos online gratis, sin tarjeta ni vencimiento: 100 reservas por mes, hasta 3 agendas, cobros con Mercado Pago y métricas.',
     h1: 'Sistema de turnos online gratis, para siempre y sin tarjeta',
     eyebrow: 'Plan gratuito',
     intro: [
@@ -1021,6 +1021,21 @@ export const verticals: VerticalContent[] = [
         ],
         after: [
           'No hay período de prueba ni cobro automático: nunca dejaste una tarjeta, así que nadie te va a debitar nada.',
+        ],
+      },
+      {
+        h2: 'Agenda de turnos online gratis: qué hacés desde el panel',
+        paragraphs: [
+          'Si lo que buscás es una agenda de turnos online gratis, el plan Gratuito es eso: una agenda donde entran solos los turnos que tus clientes reservan desde tu link, y donde también cargás los que te piden por teléfono o en persona.',
+        ],
+        bullets: [
+          'Mirás la agenda por día, por semana o por mes, y la filtrás por profesional o por estado del turno.',
+          'Cargás a mano un turno con su servicio, su profesional y su horario.',
+          'Movés un turno a otro horario arrastrándolo en la agenda.',
+          'Bloqueás vacaciones, un franco o unas horas para que nadie reserve en ese horario.',
+        ],
+        after: [
+          'Los recordatorios automáticos por WhatsApp no están en el plan Gratuito: vienen desde Plus.',
         ],
       },
       {
@@ -1052,6 +1067,10 @@ export const verticals: VerticalContent[] = [
         a: 'Sí. TurnosPro tiene un plan Gratuito para siempre, sin tarjeta: 100 reservas por mes, hasta 3 agendas, cobros con Mercado Pago y transferencia y panel de métricas. Si todavía no querés un sistema, también tenemos una agenda de turnos para imprimir, gratis.',
       },
       {
+        q: '¿TurnosPro sirve como agenda de turnos online gratis?',
+        a: 'Sí. El plan Gratuito incluye la agenda online con vista por día, semana y mes, hasta 3 agendas y 100 reservas por mes desde tu link. Los turnos que te piden por teléfono los cargás a mano desde el panel. No pide tarjeta ni se vence.',
+      },
+      {
         q: '¿El plan gratuito se vence?',
         a: 'No. No es una prueba: lo usás todo el tiempo que quieras. Solo pagás si decidís pasarte a Plus, Advance o Pro.',
       },
@@ -1073,7 +1092,7 @@ export const verticals: VerticalContent[] = [
       },
     ],
     datePublished: '2026-10-16',
-    dateModified: '2026-10-16',
+    dateModified: '2026-12-23',
   },
 ];
 

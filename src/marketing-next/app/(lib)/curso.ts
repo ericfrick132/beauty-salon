@@ -234,6 +234,13 @@ export const MODULOS: Modulo[] = [
           'En "Empleado" elegí a una persona para ver solo su agenda, o "Todos".',
           'En "Estado" filtrá por "Pendiente", "Confirmado", "Completado", "Cancelado" o "No Show".',
         ],
+        relacionada: {
+          antes: 'La agenda está en todos los planes: mirá qué incluye la ',
+          texto: 'agenda de turnos online gratis',
+          href: '/sistema-de-turnos-online-gratis',
+          despues: ' del plan Gratuito.',
+        },
+        actualizado: '2026-12-23',
       },
       {
         // pages/NewBooking.tsx:63,493-805 + CalendarView.tsx:707-715
