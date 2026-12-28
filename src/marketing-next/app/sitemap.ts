@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // cambia en cada deploy). Al tocar el copy de la home o de los países, actualizar estas fechas.
   // El chequeo de SEO del build (scripts/seo-check.mjs) falla si una URL sale con la fecha de hoy sin que esté acá.
   const HOME_LASTMOD = new Date('2026-12-08');
-  const COUNTRY_LASTMOD = new Date('2026-11-04');
+  const COUNTRY_LASTMOD = new Date('2026-12-28');
 
   // Home de Argentina + versiones por país (/uy, /mx, /es) con hreflang recíproco.
   const languages: Record<string, string> = {

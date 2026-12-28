@@ -175,7 +175,7 @@ export const MARKET_COUNTRIES: Record<MarketCountryCode, MarketCountry> = {
     currency: 'USD',
     dial: '+598',
     meta: {
-      title: 'TurnosPro Uruguay | Agenda de turnos online con señas y WhatsApp',
+      title: 'TurnosPro Uruguay | Agenda de turnos online con señas',
       description:
         'Sistema de turnos online para negocios de Uruguay: reservas 24/7, señas con Mercado Pago y recordatorios por WhatsApp. Plan gratuito para siempre, sin tarjeta.',
     },
@@ -368,7 +368,7 @@ export const MARKET_COUNTRIES: Record<MarketCountryCode, MarketCountry> = {
     currency: 'EUR',
     dial: '+34',
     meta: {
-      title: 'TurnosPro España | Agenda de citas online con señal y WhatsApp',
+      title: 'TurnosPro España | Agenda de citas online con señal',
       description:
         'Software de citas online para negocios de España: reservas 24/7, señal con tarjeta y recordatorios por WhatsApp. Plan gratuito para siempre, sin tarjeta.',
     },
